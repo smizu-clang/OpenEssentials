@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "OpenEssentials Resources",
+    "description": "Resources for OpenEssentials.",
+    "uuid": "df3c08dc-95ca-4f71-bdf0-611e57c3ead9",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "26599b52-53ee-4b61-8089-e332f93ef0e6",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
