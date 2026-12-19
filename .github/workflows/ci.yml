@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run quality checks and build
+        run: npm run check
+
+      - name: Upload add-on package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenEssentials-${{ github.sha }}
+          path: dist/OpenEssentials.mcaddon
+          if-no-files-found: error
+          retention-days: 7

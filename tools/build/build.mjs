@@ -1,4 +1,3 @@
-
 import { build } from "esbuild";
 
 await build({
@@ -8,12 +7,9 @@ await build({
   platform: "browser",
   format: "esm",
   target: "es2022",
-  external: [
-    "@minecraft/server",
-    "@minecraft/server-ui"
-  ],
+  external: ["@minecraft/server", "@minecraft/server-ui"],
   sourcemap: false,
-  minify: false
+  minify: false,
 });
 
 console.log("OpenEssentials build completed.");

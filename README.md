@@ -14,21 +14,21 @@ This project is currently under active development. Features and compatibility a
 
 Planned features:
 
-| Feature | Status |
-|---|---|
-| Repairable Anvil | Planned |
-| Horizontal Slabs | Planned |
-| Storage Satchel | Planned |
+| Feature                   | Status  |
+| ------------------------- | ------- |
+| Repairable Anvil          | Planned |
+| Horizontal Slabs          | Planned |
+| Storage Satchel           | Planned |
 | Automatic Crop Replanting | Planned |
-| Portable Utilities | Planned |
-| Ore Breaker | Planned |
-| Tree Breaker | Planned |
-| Ore Scanner | Planned |
-| Mining Helmet | Planned |
-| Universal Remote | Planned |
-| Death Waypoint | Planned |
-| Fake Blocks | Planned |
-| Teleporter | Planned |
+| Portable Utilities        | Planned |
+| Ore Breaker               | Planned |
+| Tree Breaker              | Planned |
+| Ore Scanner               | Planned |
+| Mining Helmet             | Planned |
+| Universal Remote          | Planned |
+| Death Waypoint            | Planned |
+| Fake Blocks               | Planned |
+| Teleporter                | Planned |
 
 More features may be added in the future.
 
@@ -66,13 +66,13 @@ npm install
 
 ### Available Commands
 
-| Command | Description |
-|---|---|
-| `npm run typecheck` | Run TypeScript type checking |
-| `npm run validate` | Validate pack manifests |
-| `npm run build` | Build the add-on scripts |
-| `npm run package` | Generate Minecraft pack archives |
-| `npm run check` | Run the complete build pipeline |
+| Command             | Description                      |
+| ------------------- | -------------------------------- |
+| `npm run typecheck` | Run TypeScript type checking     |
+| `npm run validate`  | Validate pack manifests          |
+| `npm run build`     | Build the add-on scripts         |
+| `npm run package`   | Generate Minecraft pack archives |
+| `npm run check`     | Run the complete build pipeline  |
 
 The packaged add-on is generated in the `dist/` directory.
 
@@ -127,21 +127,21 @@ OpenEssentialsは、Minecraft Bedrock Editionをより便利に、自由に、�
 
 実装予定の機能：
 
-| 機能 | 状態 |
-|---|---|
-| 修理可能な金床 | 予定 |
+| 機能                 | 状態 |
+| -------------------- | ---- |
+| 修理可能な金床       | 予定 |
 | 横向きハーフブロック | 予定 |
-| 収納サッチェル | 予定 |
-| 作物の自動植え直し | 予定 |
+| 収納サッチェル       | 予定 |
+| 作物の自動植え直し   | 予定 |
 | 携帯型ユーティリティ | 予定 |
-| 鉱石採掘補助 | 予定 |
-| 一括伐採 | 予定 |
-| 鉱石スキャナー | 予定 |
-| 採掘用ヘルメット | 予定 |
+| 鉱石採掘補助         | 予定 |
+| 一括伐採             | 予定 |
+| 鉱石スキャナー       | 予定 |
+| 採掘用ヘルメット     | 予定 |
 | ユニバーサルリモコン | 予定 |
-| 死亡地点記録 | 予定 |
-| 偽装ブロック | 予定 |
-| テレポーター | 予定 |
+| 死亡地点記録         | 予定 |
+| 偽装ブロック         | 予定 |
+| テレポーター         | 予定 |
 
 今後、新しい機能を追加する可能性があります。
 
@@ -179,13 +179,13 @@ npm install
 
 ### コマンド
 
-| コマンド | 説明 |
-|---|---|
-| `npm run typecheck` | TypeScriptの型チェック |
-| `npm run validate` | パックのmanifest検証 |
-| `npm run build` | アドオンスクリプトのビルド |
-| `npm run package` | Minecraft用パックの生成 |
-| `npm run check` | 全工程の一括実行 |
+| コマンド            | 説明                       |
+| ------------------- | -------------------------- |
+| `npm run typecheck` | TypeScriptの型チェック     |
+| `npm run validate`  | パックのmanifest検証       |
+| `npm run build`     | アドオンスクリプトのビルド |
+| `npm run package`   | Minecraft用パックの生成    |
+| `npm run check`     | 全工程の一括実行           |
 
 生成されたアドオンは `dist/` に出力されます。
 

@@ -1,21 +1,27 @@
 {
   "name": "open-essentials",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.1.0",
+  "description": "An open-source utility add-on for Minecraft Bedrock Edition.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "node tools/build/build.mjs",
     "package": "bash tools/build/package.sh",
     "validate": "node tools/validation/validate.mjs",
-    "check": "npm run typecheck && npm run validate && npm run build && npm run package"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run validate && npm run build && npm run package",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
-  "keywords": [],
+  "keywords": [
+    "minecraft-bedrock",
+    "minecraft-addon",
+    "minecraft-scripting-api",
+    "typescript",
+    "open-source"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -24,11 +30,20 @@
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smizu-clang/OpenEssentials.git"
+  },
+  "homepage": "https://github.com/smizu-clang/OpenEssentials",
+  "bugs": {
+    "url": "https://github.com/smizu-clang/OpenEssentials/issues"
   }
 }
