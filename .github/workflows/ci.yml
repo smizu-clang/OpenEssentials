@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -29,7 +29,7 @@ jobs:
         run: npm run check
 
       - name: Upload add-on package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: OpenEssentials-${{ github.sha }}
           path: dist/OpenEssentials.mcaddon
