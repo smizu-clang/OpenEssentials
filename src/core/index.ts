@@ -1,6 +1,7 @@
 import { system, world } from "@minecraft/server";
 import { teleporter } from "../features/teleporter/index.js";
 import { playerTeleporter } from "../features/player-teleporter/index.js";
+import { universalRemote } from "../features/universal-remote/index.js";
 import { storageSatchel } from "../features/storage-satchel/index.js";
 import { sortingStick } from "../features/sorting-stick/index.js";
 import { incinerator } from "../features/incinerator/index.js";
@@ -121,6 +122,10 @@ features.register(
 );
 features.register(
   playerTeleporter({ events, cooldowns, localization, ui, errors }),
+);
+
+features.register(
+  universalRemote({ events, cooldowns, playerData, localization, ui, errors }),
 );
 
 let initialized = false;
