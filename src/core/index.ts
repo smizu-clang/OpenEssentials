@@ -2,6 +2,8 @@ import { system, world } from "@minecraft/server";
 import { doubleDoor } from "../features/double-door/index.js";
 import { debugStick } from "../features/debug-stick/index.js";
 import { airBladder } from "../features/air-bladder/index.js";
+import { elevator } from "../features/elevator/index.js";
+import { repairableAnvil } from "../features/repairable-anvil/index.js";
 import { xpSatchel } from "../features/xp-satchel/index.js";
 import { sandBreaker } from "../features/sand-breaker/index.js";
 import { stoneBreaker } from "../features/stone-breaker/index.js";
@@ -82,6 +84,9 @@ features.register(debugStick({ events, cooldowns, localization, ui, errors }));
 features.register(airBladder({ events, cooldowns, localization }));
 
 features.register(doubleDoor({ events }));
+
+features.register(elevator({ events, cooldowns, localization }));
+features.register(repairableAnvil({ events, cooldowns }));
 
 let initialized = false;
 

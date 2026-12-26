@@ -18,6 +18,8 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/features/debug-stick/states.ts";
+      export * from "./src/features/elevator/search.ts";
+      export * from "./src/features/repairable-anvil/repair.ts";
       export * from "./src/features/double-door/pair.ts";
       export * from "./src/features/xp-satchel/balance.ts";
       export * from "./src/features/circle-template/circle.ts";
@@ -422,4 +424,34 @@ test("double door pairing requires matching direction and opposite hinges", () =
   assert.equal(core.isPair(first, { ...second, direction: 1 }), false);
   assert.equal(core.isPair(first, { ...second, upper_block_bit: true }), false);
   assert.equal(core.isDoor("minecraft:iron_door"), false);
+});
+
+test("elevator stops at unloaded blocks and searches within range", () => {
+  assert.equal(
+    core.findElevator(64, 1, (y) => y === 67),
+    67,
+  );
+  assert.equal(
+    core.findElevator(64, -1, (y) => y === 62),
+    62,
+  );
+  assert.equal(
+    core.findElevator(64, 1, (y) => (y === 65 ? undefined : y === 67)),
+    undefined,
+  );
+  assert.equal(
+    core.findElevator(64, 1, (y) => y === 97),
+    undefined,
+  );
+  assert.equal(
+    core.repairedAnvil("minecraft:damaged_anvil"),
+    "minecraft:chipped_anvil",
+  );
+  assert.equal(
+    core.repairedAnvil("minecraft:chipped_anvil"),
+    "minecraft:anvil",
+  );
+  assert.equal(core.repairedAnvil("minecraft:anvil"), undefined);
+  assert.equal(core.repairedDamage("minecraft:anvil", 2), 1);
+  assert.equal(core.repairedDamage("minecraft:anvil", 0), undefined);
 });
