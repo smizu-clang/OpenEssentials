@@ -7,3 +7,5 @@ behavior_pack/items/
 behavior_pack/recipes/
 resource_pack/texts/languages.json
 resource_pack/textures/item_texture.json
+resource_pack/attachables/
+resource_pack/models/entity/openessentials_helmet.geo.json

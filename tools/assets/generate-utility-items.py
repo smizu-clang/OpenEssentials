@@ -108,6 +108,29 @@ def draw(kind):
             c.rect(2, 4, 13, 6, "light")
             c.rect(6, 7, 9, 9, "metal")
             c.rect(4, 10, 11, 11, "light")
+    elif kind == "mining_helmet":
+        c.rect(4, 7, 11, 12, "metal")
+        c.rect(5, 5, 10, 8, "light")
+        c.rect(3, 10, 12, 12, "dark")
+        c.line(5, 6, 9, 6, "shine")
+        c.rect(7, 8, 11, 11, "gold")
+        c.rect(8, 9, 10, 10, "mint")
+    elif kind == "flashlight":
+        c.line(3, 13, 9, 7, "dark")
+        c.line(4, 13, 10, 7, "metal")
+        c.line(4, 12, 8, 8, "light")
+        c.rect(8, 4, 12, 8, "gold")
+        c.rect(9, 3, 13, 5, "amber")
+        c.dot(11, 4, "shine")
+    elif kind in ("iron_paxel", "diamond_paxel"):
+        head = "metal" if kind == "iron_paxel" else "teal"
+        edge = "light" if kind == "iron_paxel" else "mint"
+        c.line(3, 13, 10, 5, "leather")
+        c.line(4, 13, 11, 5, "tan")
+        c.line(6, 3, 12, 3, edge)
+        c.rect(7, 4, 12, 5, head)
+        c.rect(11, 5, 13, 8, head)
+        c.dot(12, 6, edge)
     return c
 
 
@@ -121,6 +144,10 @@ ITEMS = {
     "portable_anvil": ("anvil", "Portable Anvil", "携帯金床"),
     "teleporter": ("ender_eye", "Teleporter", "テレポーター"),
     "player_teleporter": ("ender_pearl", "Player Teleporter", "プレイヤーテレポーター"),
+    "mining_helmet": ("iron_helmet", "Mining Helmet", "採掘ヘルメット"),
+    "flashlight": ("torch", "Flashlight", "懐中電灯"),
+    "iron_paxel": ("iron_pickaxe", "Iron Paxel", "鉄のパクセル"),
+    "diamond_paxel": ("diamond_pickaxe", "Diamond Paxel", "ダイヤモンドのパクセル"),
 }
 
 
@@ -140,7 +167,8 @@ def png(canvas, scale=2):
 
 
 def preview():
-    size = 224
+    columns = 4
+    size = max(304, ((len(ITEMS) + columns - 1) // columns) * 72 + 8)
     pixels = [[(36, 43, 57, 255)] * size for _ in range(size)]
     for index, kind in enumerate(ITEMS):
         canvas = draw(kind)
@@ -148,7 +176,7 @@ def preview():
         for (x, y), color in canvas.pixels.items():
             for dy in range(4):
                 for dx in range(4):
-                    pixels[(index // 3) * 72 + 8 + y * 4 + dy][(index % 3) * 72 + 8 + x * 4 + dx] = color
+                    pixels[(index // columns) * 72 + 8 + y * 4 + dy][(index % columns) * 72 + 8 + x * 4 + dx] = color
 
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
@@ -159,6 +187,60 @@ def preview():
     (ROOT / "docs" / "utility-icons.png").write_bytes(image)
 
 
+def helmet_assets():
+    # Two original 8x8 panels for the worn helmet and its lamp.
+    width, height = 32, 16
+    pixels = [[(0, 0, 0, 0)] * width for _ in range(height)]
+    for y in range(8):
+        for x in range(8):
+            color = "metal" if 0 < x < 7 and 0 < y < 7 else "dark"
+            if y == 1 and 1 < x < 6:
+                color = "light"
+            pixels[y][x] = PALETTE[color]
+            lamp = "gold" if 0 < x < 7 and 0 < y < 7 else "ink"
+            if 2 <= x <= 5 and 2 <= y <= 5:
+                lamp = "mint" if y < 4 else "teal"
+            pixels[y][x + 8] = PALETTE[lamp]
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    rows = b"".join(b"\0" + bytes(v for pixel in row for v in pixel) for row in pixels)
+    image = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+             + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+    path = RP / "textures/models/armor/openessentials_helmet.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(image)
+
+    def cube(origin, size, lamp=False):
+        uv = {face: {"uv": [8 if lamp and face == "north" else 0, 0], "uv_size": [8, 8]}
+              for face in ("north", "south", "east", "west", "up", "down")}
+        return {"origin": origin, "size": size, "uv": uv}
+
+    write_json(RP / "models/entity/openessentials_helmet.geo.json", {
+        "format_version": "1.12.0", "minecraft:geometry": [{
+            "description": {"identifier": "geometry.openessentials.helmet", "texture_width": width,
+                            "texture_height": height, "visible_bounds_width": 2,
+                            "visible_bounds_height": 2, "visible_bounds_offset": [0, 1, 0]},
+            "bones": [{"name": "head", "binding": "q.item_slot_to_bone_name(c.item_slot)",
+                       "pivot": [0, 24, 0], "cubes": [
+                cube([-4.5, 30, -4.5], [9, 2, 9]),
+                cube([-4.5, 24, 3.5], [9, 6, 1]),
+                cube([-4.5, 24, -4.5], [1, 6, 8]),
+                cube([3.5, 24, -4.5], [1, 6, 8]),
+                cube([-4.5, 29, -5], [9, 2, 1]),
+                cube([-1.5, 28.5, -5.5], [3, 3, 1], True),
+            ]}],
+        }],
+    })
+    write_json(RP / "attachables/openessentials_helmet.json", {
+        "format_version": "1.10.0", "minecraft:attachable": {"description": {
+            "identifier": "openessentials:mining_helmet", "materials": {"default": "armor"},
+            "textures": {"default": "textures/models/armor/openessentials_helmet"},
+            "geometry": {"default": "geometry.openessentials.helmet"},
+            "render_controllers": ["controller.render.armor"],
+        }},
+    })
+
+
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -166,6 +248,7 @@ def write_json(path, data):
 
 def main():
     preview()
+    helmet_assets()
     atlas = {}
     en, ja = [], []
     for key, (base, english, japanese) in ITEMS.items():
@@ -177,15 +260,43 @@ def main():
         image = RP / (texture_path + ".png")
         image.parent.mkdir(parents=True, exist_ok=True)
         image.write_bytes(png(canvas))
+        components = {
+            "minecraft:icon": {"textures": {"default": texture_key}},
+            "minecraft:display_name": {"value": "item.openessentials:" + key + ".name"},
+            "minecraft:max_stack_size": 1,
+        }
+        ingredients = [{"item": "minecraft:" + base}, {"item": "minecraft:iron_nugget"}]
+        if key == "mining_helmet":
+            components["minecraft:wearable"] = {"slot": "slot.armor.head", "protection": 2}
+            ingredients.append({"item": "minecraft:torch"})
+        if key in ("iron_paxel", "diamond_paxel"):
+            tier = key.split("_")[0]
+            components["minecraft:hand_equipped"] = True
+            components["minecraft:durability"] = {
+                "max_durability": 250 if tier == "iron" else 1561,
+                "damage_chance": {"min": 100, "max": 100},
+            }
+            components["minecraft:tags"] = {"tags": [
+                "minecraft:is_pickaxe", "minecraft:is_shovel", "minecraft:is_axe",
+                "minecraft:" + tier + "_tier",
+            ]}
+            components["minecraft:digger"] = {
+                "use_efficiency": True,
+                "destroy_speeds": [{"block": "minecraft:" + block, "speed": 6 if tier == "iron" else 8}
+                    for block in ("stone", "cobblestone", "deepslate", "dirt", "grass_block",
+                                  "sand", "gravel", "oak_log", "spruce_log", "birch_log",
+                                  "jungle_log", "acacia_log", "dark_oak_log", "mangrove_log",
+                                  "cherry_log", "pale_oak_log", "coal_ore", "iron_ore",
+                                  "copper_ore", "gold_ore", "diamond_ore", "redstone_ore",
+                                  "lapis_ore", "emerald_ore")],
+            }
+            ingredients.extend([{"item": "minecraft:" + tier + "_shovel"},
+                                {"item": "minecraft:" + tier + "_axe"}])
         write_json(BP / "items" / (key + ".json"), {
             "format_version": "1.21.80",
             "minecraft:item": {
                 "description": {"identifier": "openessentials:" + key, "menu_category": {"category": "items"}},
-                "components": {
-                    "minecraft:icon": {"textures": {"default": texture_key}},
-                    "minecraft:display_name": {"value": "item.openessentials:" + key + ".name"},
-                    "minecraft:max_stack_size": 1,
-                },
+                "components": components,
             },
         })
         write_json(BP / "recipes" / (key + ".json"), {
@@ -193,7 +304,7 @@ def main():
             "minecraft:recipe_shapeless": {
                 "description": {"identifier": "openessentials:craft_" + key},
                 "tags": ["crafting_table"],
-                "ingredients": [{"item": "minecraft:" + base}, {"item": "minecraft:iron_nugget"}],
+                "ingredients": ingredients,
                 "result": {"item": "openessentials:" + key, "count": 1},
             },
         })

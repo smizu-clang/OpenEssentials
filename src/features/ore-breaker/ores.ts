@@ -1,3 +1,4 @@
+import { paxelTier } from "../../core/mining-tool.js";
 interface OreRule {
   drop: string;
   tier: number;
@@ -52,7 +53,12 @@ export function isOreTarget(type: string): boolean {
 export function canHarvest(type: string, tool: string): boolean {
   const rule = rules.get(type);
   const match = /^minecraft:([a-z]+)_pickaxe$/.exec(tool);
-  const tier = match?.[1] === undefined ? undefined : tiers[match[1]];
+  const paxel = paxelTier(tool);
+  const tier = paxel
+    ? tiers[paxel]
+    : match?.[1] === undefined
+      ? undefined
+      : tiers[match[1]];
   return rule !== undefined && tier !== undefined && tier >= rule.tier;
 }
 

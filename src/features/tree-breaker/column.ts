@@ -1,3 +1,4 @@
+import { paxelTier } from "../../core/mining-tool.js";
 export interface Position {
   x: number;
   y: number;
@@ -36,7 +37,10 @@ export function* logColumn(
 }
 
 export function isAxe(type: string): boolean {
-  return /^minecraft:(wooden|stone|iron|golden|gold|diamond|netherite)_axe$/.test(
-    type,
+  return (
+    paxelTier(type) !== undefined ||
+    /^minecraft:(wooden|stone|iron|golden|gold|diamond|netherite)_axe$/.test(
+      type,
+    )
   );
 }

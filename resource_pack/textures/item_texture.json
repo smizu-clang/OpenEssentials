@@ -28,6 +28,18 @@
     },
     "openessentials_player_teleporter": {
       "textures": "textures/items/openessentials/player_teleporter"
+    },
+    "openessentials_mining_helmet": {
+      "textures": "textures/items/openessentials/mining_helmet"
+    },
+    "openessentials_flashlight": {
+      "textures": "textures/items/openessentials/flashlight"
+    },
+    "openessentials_iron_paxel": {
+      "textures": "textures/items/openessentials/iron_paxel"
+    },
+    "openessentials_diamond_paxel": {
+      "textures": "textures/items/openessentials/diamond_paxel"
     }
   }
 }

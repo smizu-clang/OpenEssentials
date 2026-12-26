@@ -1,8 +1,11 @@
+import { paxelTier } from "../../core/mining-tool.js";
 export function isMiningTool(type: string): boolean {
   return (
+    paxelTier(type) !== undefined ||
     /^minecraft:(wooden|stone|iron|golden|gold|diamond|netherite)_(pickaxe|shovel|hoe)$/.test(
       type,
-    ) || type === "minecraft:shears"
+    ) ||
+    type === "minecraft:shears"
   );
 }
 

@@ -4,6 +4,7 @@ import { playerTeleporter } from "../features/player-teleporter/index.js";
 import { sleepingBag } from "../features/sleeping-bag/index.js";
 import { oxidant } from "../features/oxidant/index.js";
 import { rottenFleshSmoking } from "../features/rotten-flesh-smoking/index.js";
+import { lightAid } from "../features/light-aid/index.js";
 import { autoReplant } from "../features/auto-replant/index.js";
 import { disenchanter } from "../features/disenchanter/index.js";
 import { portableAnvil } from "../features/portable-anvil/index.js";
@@ -149,6 +150,9 @@ features.register(
 );
 
 features.register(autoReplant({ events, errors }));
+
+features.register(lightAid("mining_helmet", errors));
+features.register(lightAid("flashlight", errors));
 
 let initialized = false;
 

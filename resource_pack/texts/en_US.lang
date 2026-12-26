@@ -7,3 +7,7 @@ item.openessentials:portable_furnace.name=Portable Furnace
 item.openessentials:portable_anvil.name=Portable Anvil
 item.openessentials:teleporter.name=Teleporter
 item.openessentials:player_teleporter.name=Player Teleporter
+item.openessentials:mining_helmet.name=Mining Helmet
+item.openessentials:flashlight.name=Flashlight
+item.openessentials:iron_paxel.name=Iron Paxel
+item.openessentials:diamond_paxel.name=Diamond Paxel

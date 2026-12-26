@@ -19,6 +19,7 @@ const bundle = await build({
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
       export * from "./src/core/feature-item.ts";
+      export * from "./src/core/mining-tool.ts";
       export * from "./src/features/auto-replant/crops.ts";
       export * from "./src/features/portable-anvil/repair.ts";
       export * from "./src/features/disenchanter/rules.ts";
@@ -605,4 +606,18 @@ test("auto replant only recognizes mature supported crops", () => {
   );
   assert.equal(core.matureCrop("minecraft:carrots", 6), undefined);
   assert.equal(core.matureCrop("minecraft:stone", 7), undefined);
+});
+
+test("paxels support mining tool and ore tier checks", () => {
+  assert.equal(core.paxelTier("openessentials:iron_paxel"), "iron");
+  assert.equal(core.isAxe("openessentials:diamond_paxel"), true);
+  assert.equal(core.isMiningTool("openessentials:iron_paxel"), true);
+  assert.equal(
+    core.canHarvest("minecraft:diamond_ore", "openessentials:iron_paxel"),
+    true,
+  );
+  assert.equal(
+    core.canHarvest("minecraft:ancient_debris", "openessentials:iron_paxel"),
+    false,
+  );
 });

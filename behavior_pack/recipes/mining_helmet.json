@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "openessentials:craft_mining_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:iron_helmet"
+      },
+      {
+        "item": "minecraft:iron_nugget"
+      },
+      {
+        "item": "minecraft:torch"
+      }
+    ],
+    "result": {
+      "item": "openessentials:mining_helmet",
+      "count": 1
+    }
+  }
+}
