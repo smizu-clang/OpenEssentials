@@ -18,6 +18,7 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/core/checkpoints.ts";
+      export * from "./src/features/auto-updating-map/grid.ts";
       export * from "./src/core/recipes.ts";
       export * from "./src/core/feature-item.ts";
       export * from "./src/core/mining-tool.ts";
@@ -648,4 +649,12 @@ test("clearing checkpoints invalidates offline players and permits new saves", (
   assert.deepEqual(store.read(player), location);
   assert.equal(store.clear(player), true);
   assert.equal(store.read(player), undefined);
+});
+
+test("map grid handles positive and negative boundary crossings", () => {
+  assert.deepEqual(core.mapGrid(-64, 63.99), { x: 0, z: 0 });
+  assert.deepEqual(core.mapGrid(-64.01, 64), { x: -1, z: 1 });
+  assert.deepEqual(core.mapGrid(192, -192), { x: 2, z: -1 });
+  assert.equal(core.mapGrid(NaN, 0), undefined);
+  assert.equal(core.mapGrid(0, Infinity), undefined);
 });

@@ -36,6 +36,8 @@ import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
 import { treeBreaker } from "../features/tree-breaker/index.js";
 import { CheckpointStore } from "./checkpoints.js";
+import { bribe } from "../features/bribe/index.js";
+import { autoUpdatingMap } from "../features/auto-updating-map/index.js";
 import { breakableSpawners } from "../features/breakable-spawners/index.js";
 import { captureCube } from "../features/capture-cube/index.js";
 import { portableEnderChest } from "../features/portable-ender-chest/index.js";
@@ -54,7 +56,7 @@ import { FeatureRegistry } from "./registry.js";
 import { featureEnabledSetting, SettingsManager } from "./settings.js";
 import { UIManager } from "./ui.js";
 
-export const OPEN_ESSENTIALS_VERSION = "0.1.0";
+export const OPEN_ESSENTIALS_VERSION = "0.2.0";
 
 const errors = new ErrorHandler();
 const events = new EventManager(errors);
@@ -86,6 +88,10 @@ features.register(lavaReflow({ events, errors }));
 features.register(
   worldAnchor({ events, cooldowns, worldData, localization, errors }),
 );
+features.register(
+  bribe({ events, cooldowns, settings, localization, ui, errors }),
+);
+features.register(autoUpdatingMap({ playerData, localization, errors }));
 features.register(breakableSpawners({ events, errors, localization }));
 features.register(
   captureCube({
@@ -107,6 +113,7 @@ features.register(
     ui,
     errors,
     features,
+    settings,
   }),
 );
 features.register(treeBreaker({ events, settings, errors }));

@@ -1,12 +1,14 @@
-import { isFeatureItem } from "../../core/feature-item.js";
 import { PlayerPermissionLevel, system, world } from "@minecraft/server";
+import { isFeatureItem } from "../../core/feature-item.js";
 import type { CheckpointStore } from "../../core/checkpoints.js";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { ErrorHandler } from "../../core/errors.js";
 import type { EventManager } from "../../core/events.js";
 import type { LocalizationManager } from "../../core/localization.js";
 import type { Feature, FeatureRegistry } from "../../core/registry.js";
+import type { SettingsManager } from "../../core/settings.js";
 import type { UIManager } from "../../core/ui.js";
+import { bribeAllowed } from "../bribe/index.js";
 
 export function clearCheckpoints(): Feature {
   return { id: "clear_checkpoints", initialize() {} };
@@ -20,6 +22,7 @@ export function adminRemote(services: {
   ui: UIManager;
   errors: ErrorHandler;
   features: FeatureRegistry;
+  settings: SettingsManager;
 }): Feature {
   let unsubscribe: (() => void) | undefined;
   return {
@@ -33,7 +36,10 @@ export function adminRemote(services: {
         "admin.yes": "Clear",
         "admin.no": "Cancel",
         "admin.done": "All checkpoints cleared.",
-        "admin.failed": "Could not clear checkpoints.",
+        "admin.failed": "Could not update settings.",
+        "admin.bribe_on": "Disable villager trade reset",
+        "admin.bribe_off": "Enable villager trade reset",
+        "admin.bribe_done": "Villager trade reset setting updated.",
       });
       services.localization.register("ja", {
         "admin.title": "管理用リモート",
@@ -43,7 +49,10 @@ export function adminRemote(services: {
         "admin.yes": "削除",
         "admin.no": "キャンセル",
         "admin.done": "全員のチェックポイントを削除しました。",
-        "admin.failed": "チェックポイントを削除できませんでした。",
+        "admin.failed": "設定を更新できませんでした。",
+        "admin.bribe_on": "村人の取引変更を無効にする",
+        "admin.bribe_off": "村人の取引変更を有効にする",
+        "admin.bribe_done": "村人の取引変更設定を更新しました。",
       });
       unsubscribe = services.events.subscribe(
         world.beforeEvents.playerInteractWithBlock,
@@ -56,8 +65,7 @@ export function adminRemote(services: {
               event.itemStack?.typeId,
               "admin_remote",
               "minecraft:command_block",
-            ) ||
-            services.features.state("clear_checkpoints") !== "active"
+            )
           )
             return;
           event.cancel = true;
@@ -71,16 +79,27 @@ export function adminRemote(services: {
             void (async () => {
               const permitted = () =>
                 player.isValid &&
-                player.playerPermissionLevel ===
-                  PlayerPermissionLevel.Operator &&
-                services.features.state("clear_checkpoints") === "active";
+                player.playerPermissionLevel === PlayerPermissionLevel.Operator;
               if (!permitted()) return;
               const t = (key: string) =>
                 services.localization.translate("admin." + key, player);
-              const menu = services.ui
-                .action()
-                .title(t("title"))
-                .button(t("clear"));
+              const actions: ("clear" | "bribe")[] = [];
+              const menu = services.ui.action().title(t("title"));
+              if (services.features.state("clear_checkpoints") === "active") {
+                actions.push("clear");
+                menu.button(t("clear"));
+              }
+              if (services.features.state("bribe") === "active") {
+                actions.push("bribe");
+                menu.button(
+                  t(
+                    services.settings.get(bribeAllowed)
+                      ? "bribe_on"
+                      : "bribe_off",
+                  ),
+                );
+              }
+              if (!actions.length) return;
               const choice = await services.ui.show(
                 player,
                 menu,
@@ -89,7 +108,29 @@ export function adminRemote(services: {
               if (
                 !permitted() ||
                 choice.status !== "submitted" ||
-                choice.response.selection !== 0
+                choice.response.selection === undefined
+              )
+                return;
+              const action = actions[choice.response.selection];
+              if (
+                action === "bribe" &&
+                services.features.state("bribe") === "active"
+              ) {
+                player.sendMessage(
+                  t(
+                    services.settings.set(
+                      bribeAllowed,
+                      !services.settings.get(bribeAllowed),
+                    )
+                      ? "bribe_done"
+                      : "failed",
+                  ),
+                );
+                return;
+              }
+              if (
+                action !== "clear" ||
+                services.features.state("clear_checkpoints") !== "active"
               )
                 return;
               const confirm = services.ui
@@ -105,6 +146,7 @@ export function adminRemote(services: {
               );
               if (
                 !permitted() ||
+                services.features.state("clear_checkpoints") !== "active" ||
                 answer.status !== "submitted" ||
                 answer.response.selection !== 0
               )

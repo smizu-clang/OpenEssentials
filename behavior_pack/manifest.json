@@ -4,21 +4,21 @@
     "name": "OpenEssentials",
     "description": "A free and open utility add-on for Minecraft Bedrock.",
     "uuid": "1beb1496-1bf7-415d-a7bb-255e1eee9a1b",
-    "version": [0, 1, 0],
+    "version": [0, 2, 0],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "95cc7f86-98e4-4f8f-b131-5e3da0684546",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "entry": "scripts/main.js",
       "uuid": "60bf2552-1476-4027-b849-737666e70cc7",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     }
   ],
   "dependencies": [
@@ -32,7 +32,7 @@
     },
     {
       "uuid": "df3c08dc-95ca-4f71-bdf0-611e57c3ead9",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     }
   ]
 }

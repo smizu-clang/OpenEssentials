@@ -2,6 +2,9 @@
   "resource_pack_name": "openessentials",
   "texture_name": "atlas.items",
   "texture_data": {
+    "openessentials_auto_updating_map": {
+      "textures": "textures/items/openessentials/auto_updating_map"
+    },
     "openessentials_capture_cube": {
       "textures": "textures/items/openessentials/capture_cube"
     },

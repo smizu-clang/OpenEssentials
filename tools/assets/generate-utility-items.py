@@ -108,6 +108,12 @@ def draw(kind):
             c.rect(2, 4, 13, 6, "light")
             c.rect(6, 7, 9, 9, "metal")
             c.rect(4, 10, 11, 11, "light")
+    elif kind == "auto_updating_map":
+        c.rect(3, 3, 12, 12, "tan")
+        c.rect(4, 4, 11, 11, "amber")
+        c.line(5, 6, 9, 9, "teal")
+        c.line(8, 5, 10, 7, "blue")
+        c.dot(7, 8, "red")
     elif kind == "capture_cube":
         c.rect(3, 4, 12, 12, "teal")
         c.rect(4, 5, 11, 11, "dark")
@@ -160,6 +166,7 @@ def draw(kind):
 
 
 ITEMS = {
+    "auto_updating_map": ("paper", "Auto Updating Map", "自動更新地図"),
     "capture_cube": ("slime_ball", "Capture Cube", "キャプチャキューブ"),
     "admin_remote": ("command_block", "Admin Remote", "管理用リモート"),
     "world_anchor": ("lodestone", "World Anchor", "ワールドアンカー"),

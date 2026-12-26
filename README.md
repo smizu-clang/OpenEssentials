@@ -14,11 +14,11 @@ The current implementation includes the following utilities. See [docs](docs/) f
 | Items           | Portable Crafting Table, Portable Furnace, Portable Anvil, Disenchanter, Storage Satchel, XP Satchel, Sorting Stick, Incinerator, Air Bladder, Big Bucket, Super Sponge, Sleeping Bag, Oxidant, Rotten Flesh Smoking |
 | Travel          | Death Waypoint, Checkpoint, Universal Remote, Portable Ender Chest, Player Teleporter, Teleporter, Elevator, Measuring Tape, Circle Template                                                                         |
 | Building        | Chunk Borders, Block Inspector, Debug Stick, Repairable Anvil, Flashlight, Horizontal Slabs, Fake Blocks                                                                                                             |
-| World utilities | Double Door Opening, Auto Replant, World Anchor, Lava Reflow, Admin Remote, Clear Checkpoints, Capture Cube, Breakable Spawners                                                                                      |
+| World utilities | Double Door Opening, Auto Replant, World Anchor, Lava Reflow, Admin Remote, Clear Checkpoints, Capture Cube, Breakable Spawners, Bribe, Auto Updating Map                                                            |
 
-These are initial implementations. Eighteen custom items have original craftable icons. Standard Minecraft items remain usable as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
+These are initial implementations. Nineteen custom items have original craftable icons. Standard Minecraft items remain usable as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
 
-Planned features include Bribe and Auto Updating Map.
+Bribe and Auto Updating Map have API limitations. See [their usage and limitations](docs/trades-and-maps.md).
 
 ![Original utility item icons](docs/utility-icons.png)
 
@@ -77,13 +77,13 @@ TypeScript と安定版 Script API を使い、独立したモジュールとし
 | アイテム | Portable Crafting Table、Portable Furnace、Portable Anvil、Disenchanter、Storage Satchel、XP Satchel、Sorting Stick、Incinerator、Air Bladder、Big Bucket、Super Sponge、Sleeping Bag、Oxidant、Rotten Flesh Smoking |
 | 移動     | Death Waypoint、Checkpoint、Universal Remote、Portable Ender Chest、Player Teleporter、Teleporter、Elevator、Measuring Tape、Circle Template                                                                         |
 | 建築     | Chunk Borders、Block Inspector、Debug Stick、Repairable Anvil、Flashlight、Horizontal Slabs、Fake Blocks                                                                                                             |
-| ワールド | Double Door Opening、Auto Replant、World Anchor、Lava Reflow、Admin Remote、Clear Checkpoints、Capture Cube、Breakable Spawners                                                                                      |
+| ワールド | Double Door Opening、Auto Replant、World Anchor、Lava Reflow、Admin Remote、Clear Checkpoints、Capture Cube、Breakable Spawners、Bribe、Auto Updating Map                                                            |
 
-各機能の操作方法と制約は [docs](docs/) を参照してください。18種類の専用アイテムに独自アイコンとクラフトレシピがあります。標準アイテムでの操作も利用できます。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
+各機能の操作方法と制約は [docs](docs/) を参照してください。19種類の専用アイテムに独自アイコンとクラフトレシピがあります。標準アイテムでの操作も利用できます。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
 
-### 実装予定
+### 取引と地図
 
-Bribe、Auto Updating Map。
+Bribe と Auto Updating Map の操作方法と制約は [取引と地図](docs/trades-and-maps.md) を参照してください。
 
 ## 対応環境
 
