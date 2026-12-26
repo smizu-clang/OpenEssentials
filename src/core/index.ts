@@ -35,6 +35,14 @@ import { deathWaypoint } from "../features/death-waypoint/index.js";
 import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
 import { treeBreaker } from "../features/tree-breaker/index.js";
+import { CheckpointStore } from "./checkpoints.js";
+import { portableEnderChest } from "../features/portable-ender-chest/index.js";
+import { lavaReflow } from "../features/lava-reflow/index.js";
+import { worldAnchor } from "../features/world-anchor/index.js";
+import {
+  adminRemote,
+  clearCheckpoints,
+} from "../features/admin-remote/index.js";
 import { CooldownManager } from "./cooldown.js";
 import { PlayerDataManager, WorldDataManager } from "./data.js";
 import { ErrorHandler } from "./errors.js";
@@ -50,6 +58,7 @@ const errors = new ErrorHandler();
 const events = new EventManager(errors);
 const worldData = new WorldDataManager(world, errors);
 const playerData = new PlayerDataManager(errors);
+const checkpoints = new CheckpointStore(playerData, worldData);
 const settings = new SettingsManager(worldData, playerData, errors);
 const cooldowns = new CooldownManager(() => system.currentTick);
 const localization = new LocalizationManager(settings);
@@ -68,12 +77,31 @@ export const services = {
   features,
 };
 
+features.register(
+  portableEnderChest({ events, cooldowns, localization, ui, errors }),
+);
+features.register(lavaReflow({ events, errors }));
+features.register(
+  worldAnchor({ events, cooldowns, worldData, localization, errors }),
+);
+features.register(clearCheckpoints());
+features.register(
+  adminRemote({
+    events,
+    cooldowns,
+    checkpoints,
+    localization,
+    ui,
+    errors,
+    features,
+  }),
+);
 features.register(treeBreaker({ events, settings, errors }));
 features.register(blockInspector({ events, cooldowns, localization }));
 features.register(measuringTape({ events, cooldowns, localization }));
 features.register(deathWaypoint({ events, playerData, localization }));
 features.register(
-  checkpoint({ events, cooldowns, playerData, localization, ui, errors }),
+  checkpoint({ events, cooldowns, checkpoints, localization, ui, errors }),
 );
 
 features.register(
@@ -132,7 +160,15 @@ features.register(
 );
 
 features.register(
-  universalRemote({ events, cooldowns, playerData, localization, ui, errors }),
+  universalRemote({
+    events,
+    cooldowns,
+    playerData,
+    checkpoints,
+    localization,
+    ui,
+    errors,
+  }),
 );
 
 features.register(

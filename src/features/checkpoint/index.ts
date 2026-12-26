@@ -1,9 +1,8 @@
 import { system, world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
-import type { PlayerDataManager } from "../../core/data.js";
+import type { CheckpointStore } from "../../core/checkpoints.js";
 import type { ErrorHandler } from "../../core/errors.js";
 import type { EventManager } from "../../core/events.js";
-import { locationRecord, parseLocation } from "../../core/location.js";
 import { type LocalizationManager } from "../../core/localization.js";
 import type { Feature } from "../../core/registry.js";
 import type { UIManager } from "../../core/ui.js";
@@ -12,7 +11,7 @@ export function checkpoint(services: {
   events: EventManager;
   errors: ErrorHandler;
   cooldowns: CooldownManager;
-  playerData: PlayerDataManager;
+  checkpoints: CheckpointStore;
   localization: LocalizationManager;
   ui: UIManager;
 }): Feature {
@@ -79,21 +78,15 @@ export function checkpoint(services: {
                   return;
                 }
                 const { x, y, z } = player.location;
-                const saved = services.playerData.write(
-                  player,
-                  "checkpoint",
-                  locationRecord({
-                    dimension: player.dimension.id,
-                    x,
-                    y,
-                    z,
-                  }),
-                );
+                const saved = services.checkpoints.save(player, {
+                  dimension: player.dimension.id,
+                  x,
+                  y,
+                  z,
+                });
                 if (saved) player.sendMessage(t("saved"));
               } else if (result.response.selection === 1) {
-                const location = parseLocation(
-                  services.playerData.read(player, "checkpoint"),
-                );
+                const location = services.checkpoints.read(player);
                 if (!location) {
                   player.sendMessage(t("missing"));
                   return;
@@ -126,7 +119,7 @@ export function checkpoint(services: {
                   player.sendMessage(t("failed"));
                 }
               } else if (result.response.selection === 2) {
-                if (services.playerData.write(player, "checkpoint", {}))
+                if (services.checkpoints.clear(player))
                   player.sendMessage(t("cleared"));
               }
             })().catch((error: unknown) => {

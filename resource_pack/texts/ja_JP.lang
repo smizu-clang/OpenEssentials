@@ -11,3 +11,7 @@ item.openessentials:mining_helmet.name=採掘ヘルメット
 item.openessentials:flashlight.name=懐中電灯
 item.openessentials:iron_paxel.name=鉄のパクセル
 item.openessentials:diamond_paxel.name=ダイヤモンドのパクセル
+tile.openessentials:slate_side_slab.name=スレートの縦ハーフブロック
+tile.openessentials:slate_fake_block.name=偽装スレート
+tile.openessentials:timber_side_slab.name=木材の縦ハーフブロック
+tile.openessentials:timber_fake_block.name=偽装木材

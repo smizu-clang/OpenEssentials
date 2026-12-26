@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "openessentials",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "openessentials_slate": {
+      "textures": "textures/blocks/openessentials/slate"
+    },
+    "openessentials_timber": {
+      "textures": "textures/blocks/openessentials/timber"
+    }
+  }
+}

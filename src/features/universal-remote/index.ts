@@ -7,6 +7,7 @@ import {
   world,
 } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
+import type { CheckpointStore } from "../../core/checkpoints.js";
 import type { PlayerDataManager } from "../../core/data.js";
 import type { ErrorHandler } from "../../core/errors.js";
 import type { EventManager } from "../../core/events.js";
@@ -23,6 +24,7 @@ export function universalRemote(services: {
   events: EventManager;
   cooldowns: CooldownManager;
   playerData: PlayerDataManager;
+  checkpoints: CheckpointStore;
   localization: LocalizationManager;
   ui: UIManager;
   errors: ErrorHandler;
@@ -115,9 +117,7 @@ export function universalRemote(services: {
               );
               if (!player.isValid || result.status !== "submitted") return;
               if (result.response.selection === 0) {
-                const location = parseLocation(
-                  services.playerData.read(player, "checkpoint"),
-                );
+                const location = services.checkpoints.read(player);
                 if (!location || !teleportTo(player, location))
                   player.sendMessage(t("missing"));
               } else if (result.response.selection === 1) {

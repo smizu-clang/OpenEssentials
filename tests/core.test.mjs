@@ -17,6 +17,7 @@ const bundle = await build({
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
+      export * from "./src/core/checkpoints.ts";
       export * from "./src/core/recipes.ts";
       export * from "./src/core/feature-item.ts";
       export * from "./src/core/mining-tool.ts";
@@ -620,4 +621,31 @@ test("paxels support mining tool and ore tier checks", () => {
     core.canHarvest("minecraft:ancient_debris", "openessentials:iron_paxel"),
     false,
   );
+});
+
+test("clearing checkpoints invalidates offline players and permits new saves", () => {
+  const { errors } = fixture();
+  const properties = () => {
+    const values = new Map();
+    return {
+      getDynamicProperty: (key) => values.get(key),
+      setDynamicProperty: (key, value) => values.set(key, value),
+    };
+  };
+  const world = properties();
+  const player = properties();
+  const players = new core.PlayerDataManager(errors);
+  const store = new core.CheckpointStore(
+    players,
+    new core.WorldDataManager(world, errors),
+  );
+  const location = { dimension: "minecraft:overworld", x: 1, y: 64, z: 2 };
+  assert.equal(players.write(player, "checkpoint", location), true);
+  assert.deepEqual(store.read(player), location);
+  assert.equal(store.clearAll(), true);
+  assert.equal(store.read(player), undefined);
+  assert.equal(store.save(player, location), true);
+  assert.deepEqual(store.read(player), location);
+  assert.equal(store.clear(player), true);
+  assert.equal(store.read(player), undefined);
 });

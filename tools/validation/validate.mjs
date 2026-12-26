@@ -1,3 +1,4 @@
+import { validateBuildingAssets } from "./building-assets.mjs";
 import { validateUtilityAssets } from "./utility-assets.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, isAbsolute } from "node:path";
@@ -8,6 +9,7 @@ const errors = [];
 const warnings = [];
 
 errors.push(...validateUtilityAssets(root));
+errors.push(...validateBuildingAssets(root));
 
 function fail(message) {
   errors.push(message);
