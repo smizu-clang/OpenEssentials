@@ -1,3 +1,4 @@
+import { validateUtilityAssets } from "./utility-assets.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, isAbsolute } from "node:path";
 
@@ -5,6 +6,8 @@ const root = process.cwd();
 
 const errors = [];
 const warnings = [];
+
+errors.push(...validateUtilityAssets(root));
 
 function fail(message) {
   errors.push(message);

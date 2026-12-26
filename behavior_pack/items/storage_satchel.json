@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "openessentials:storage_satchel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "openessentials_storage_satchel"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.openessentials:storage_satchel.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

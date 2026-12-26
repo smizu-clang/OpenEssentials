@@ -14,11 +14,13 @@ The current implementation includes the following utilities. See [docs](docs/) f
 | Items           | Portable Crafting Table, Portable Furnace, Portable Anvil, Disenchanter, Storage Satchel, XP Satchel, Sorting Stick, Incinerator, Air Bladder, Big Bucket, Super Sponge, Sleeping Bag, Oxidant, Rotten Flesh Smoking |
 | Travel          | Death Waypoint, Checkpoint, Universal Remote, Player Teleporter, Teleporter, Elevator, Measuring Tape, Circle Template                                                                                               |
 | Building        | Chunk Borders, Block Inspector, Debug Stick, Repairable Anvil                                                                                                                                                        |
-| World utilities | Double Door Opening                                                                                                                                                                                                  |
+| World utilities | Double Door Opening, Auto Replant                                                                                                                                                                                    |
 
-These are initial implementations. Several use existing Minecraft items as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
+These are initial implementations. Nine utilities also have original craftable icons. Standard Minecraft items remain usable as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
 
 Planned features include Mining Helmet, Paxels, Portable Ender Chest, World Anchor, Horizontal Slabs, Fake Blocks, Flashlight, Capture Cube, Breakable Spawners, Bribe, Lava Reflow, Auto Updating Map, Admin Remote, and Clear Checkpoints.
+
+![Original utility item icons](docs/utility-icons.png)
 
 ## Compatibility
 
@@ -75,9 +77,9 @@ TypeScript と安定版 Script API を使い、独立したモジュールとし
 | アイテム | Portable Crafting Table、Portable Furnace、Portable Anvil、Disenchanter、Storage Satchel、XP Satchel、Sorting Stick、Incinerator、Air Bladder、Big Bucket、Super Sponge、Sleeping Bag、Oxidant、Rotten Flesh Smoking |
 | 移動     | Death Waypoint、Checkpoint、Universal Remote、Player Teleporter、Teleporter、Elevator、Measuring Tape、Circle Template                                                                                               |
 | 建築     | Chunk Borders、Block Inspector、Debug Stick、Repairable Anvil                                                                                                                                                        |
-| ワールド | Double Door Opening                                                                                                                                                                                                  |
+| ワールド | Double Door Opening、Auto Replant                                                                                                                                                                                    |
 
-各機能の操作方法と制約は [docs](docs/) を参照してください。既存アイテムを操作に使用する機能があります。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
+各機能の操作方法と制約は [docs](docs/) を参照してください。9種類の専用アイテムに独自アイコンとクラフトレシピがあります。標準アイテムでの操作も利用できます。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
 
 ### 実装予定
 

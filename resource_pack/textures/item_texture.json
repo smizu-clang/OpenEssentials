@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "openessentials",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "openessentials_universal_remote": {
+      "textures": "textures/items/openessentials/universal_remote"
+    },
+    "openessentials_ore_scanner": {
+      "textures": "textures/items/openessentials/ore_scanner"
+    },
+    "openessentials_storage_satchel": {
+      "textures": "textures/items/openessentials/storage_satchel"
+    },
+    "openessentials_xp_satchel": {
+      "textures": "textures/items/openessentials/xp_satchel"
+    },
+    "openessentials_portable_crafting": {
+      "textures": "textures/items/openessentials/portable_crafting"
+    },
+    "openessentials_portable_furnace": {
+      "textures": "textures/items/openessentials/portable_furnace"
+    },
+    "openessentials_portable_anvil": {
+      "textures": "textures/items/openessentials/portable_anvil"
+    },
+    "openessentials_teleporter": {
+      "textures": "textures/items/openessentials/teleporter"
+    },
+    "openessentials_player_teleporter": {
+      "textures": "textures/items/openessentials/player_teleporter"
+    }
+  }
+}

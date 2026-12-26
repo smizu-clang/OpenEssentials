@@ -1,4 +1,11 @@
-import { GameMode, system, world } from "@minecraft/server";
+import { isFeatureItem } from "../../core/feature-item.js";
+import {
+  GameMode,
+  PlayerPermissionLevel,
+  WeatherType,
+  system,
+  world,
+} from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { PlayerDataManager } from "../../core/data.js";
 import type { ErrorHandler } from "../../core/errors.js";
@@ -35,6 +42,14 @@ export function universalRemote(services: {
         "remote.missing": "No saved location or unavailable destination.",
         "remote.location": "{x}, {y}, {z} ({dimension})",
         "remote.balance": "Stored XP: {xp}",
+        "remote.time": "World time",
+        "remote.weather": "Weather",
+        "remote.day": "Day",
+        "remote.night": "Night",
+        "remote.clear": "Clear",
+        "remote.rain": "Rain",
+        "remote.thunder": "Thunder",
+        "remote.updated": "World settings updated.",
       });
       services.localization.register("ja", {
         "remote.title": "ユニバーサルリモート",
@@ -47,6 +62,14 @@ export function universalRemote(services: {
         "remote.missing": "保存地点がないか、移動できません。",
         "remote.location": "{x}, {y}, {z} ({dimension})",
         "remote.balance": "保存経験値: {xp}",
+        "remote.time": "時刻",
+        "remote.weather": "天候",
+        "remote.day": "昼",
+        "remote.night": "夜",
+        "remote.clear": "晴れ",
+        "remote.rain": "雨",
+        "remote.thunder": "雷雨",
+        "remote.updated": "ワールド設定を変更しました。",
       });
       unsubscribe = services.events.subscribe(
         world.beforeEvents.playerInteractWithBlock,
@@ -54,7 +77,11 @@ export function universalRemote(services: {
           const player = event.player;
           if (
             !player.isSneaking ||
-            event.itemStack?.typeId !== "minecraft:nether_star"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "universal_remote",
+              "minecraft:nether_star",
+            )
           )
             return;
           const mode = player.getGameMode();
@@ -71,6 +98,8 @@ export function universalRemote(services: {
               if (!player.isValid) return;
               const t = (key: string) =>
                 services.localization.translate(`remote.${key}`, player);
+              const operator =
+                player.playerPermissionLevel === PlayerPermissionLevel.Operator;
               const form = services.ui
                 .action()
                 .title(t("title"))
@@ -78,6 +107,7 @@ export function universalRemote(services: {
                 .button(t("death"))
                 .button(t("xp"))
                 .button(t("language"));
+              if (operator) form.button(t("time")).button(t("weather"));
               const result = await services.ui.show(
                 player,
                 form,
@@ -131,6 +161,49 @@ export function universalRemote(services: {
                   services.localization.setLanguage("en", player);
                 if (language.response.selection === 1)
                   services.localization.setLanguage("ja", player);
+              } else if (
+                operator &&
+                (result.response.selection === 4 ||
+                  result.response.selection === 5)
+              ) {
+                const time = result.response.selection === 4;
+                const choices = time
+                  ? ["day", "night"]
+                  : ["clear", "rain", "thunder"];
+                const menu = services.ui
+                  .action()
+                  .title(t(time ? "time" : "weather"));
+                for (const choice of choices) menu.button(t(choice));
+                const selection = await services.ui.show(
+                  player,
+                  menu,
+                  "universal_remote",
+                );
+                if (
+                  !player.isValid ||
+                  player.playerPermissionLevel !==
+                    PlayerPermissionLevel.Operator ||
+                  selection.status !== "submitted" ||
+                  selection.response.selection === undefined
+                )
+                  return;
+                const choice = choices[selection.response.selection];
+                if (time) {
+                  if (choice !== "day" && choice !== "night") return;
+                  world.setTimeOfDay(choice === "day" ? 1000 : 13000);
+                } else {
+                  const weather =
+                    choice === "clear"
+                      ? WeatherType.Clear
+                      : choice === "rain"
+                        ? WeatherType.Rain
+                        : choice === "thunder"
+                          ? WeatherType.Thunder
+                          : undefined;
+                  if (!weather) return;
+                  world.getDimension("overworld").setWeather(weather);
+                }
+                player.sendMessage(t("updated"));
               }
             })().catch((error: unknown) =>
               services.errors.report("universal_remote", "menu", error),

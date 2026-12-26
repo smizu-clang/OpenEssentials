@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import { system, world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { PlayerDataManager } from "../../core/data.js";
@@ -48,7 +49,11 @@ export function xpSatchel(services: {
           if (
             !event.isFirstEvent ||
             !player.isSneaking ||
-            event.beforeItemStack?.typeId !== "minecraft:amethyst_shard"
+            !isFeatureItem(
+              event.beforeItemStack?.typeId,
+              "xp_satchel",
+              "minecraft:amethyst_shard",
+            )
           )
             return;
           if (services.cooldowns.remaining(player.id, "xp_satchel") > 0) return;

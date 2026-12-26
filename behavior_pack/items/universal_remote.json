@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "openessentials:universal_remote",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "openessentials_universal_remote"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.openessentials:universal_remote.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

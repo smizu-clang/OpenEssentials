@@ -4,6 +4,7 @@ import { playerTeleporter } from "../features/player-teleporter/index.js";
 import { sleepingBag } from "../features/sleeping-bag/index.js";
 import { oxidant } from "../features/oxidant/index.js";
 import { rottenFleshSmoking } from "../features/rotten-flesh-smoking/index.js";
+import { autoReplant } from "../features/auto-replant/index.js";
 import { disenchanter } from "../features/disenchanter/index.js";
 import { portableAnvil } from "../features/portable-anvil/index.js";
 import { universalRemote } from "../features/universal-remote/index.js";
@@ -146,6 +147,8 @@ features.register(
 features.register(
   disenchanter({ events, cooldowns, localization, ui, errors }),
 );
+
+features.register(autoReplant({ events, errors }));
 
 let initialized = false;
 

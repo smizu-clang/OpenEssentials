@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "openessentials:portable_anvil",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "openessentials_portable_anvil"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.openessentials:portable_anvil.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

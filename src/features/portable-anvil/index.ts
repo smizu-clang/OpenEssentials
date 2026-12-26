@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import {
   EntityInventoryComponent,
   GameMode,
@@ -83,7 +84,11 @@ export function portableAnvil(services: {
           if (
             !player.isSneaking ||
             player.getGameMode() !== GameMode.Survival ||
-            event.itemStack?.typeId !== "minecraft:anvil"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "portable_anvil",
+              "minecraft:anvil",
+            )
           )
             return;
           event.cancel = true;

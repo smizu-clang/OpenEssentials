@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "openessentials:ore_scanner",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "openessentials_ore_scanner"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.openessentials:ore_scanner.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

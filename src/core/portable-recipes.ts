@@ -1,6 +1,7 @@
 import { system, world } from "@minecraft/server";
 import type { CooldownManager } from "./cooldown.js";
 import type { ErrorHandler } from "./errors.js";
+import { isFeatureItem } from "./feature-item.js";
 import type { EventManager } from "./events.js";
 import { fillTemplate, type LocalizationManager } from "./localization.js";
 import { craft } from "./portable-crafting.js";
@@ -47,7 +48,10 @@ export function portableRecipes(
         world.beforeEvents.playerInteractWithBlock,
         (event) => {
           const player = event.player;
-          if (!player.isSneaking || event.itemStack?.typeId !== config.trigger)
+          if (
+            !player.isSneaking ||
+            !isFeatureItem(event.itemStack?.typeId, config.id, config.trigger)
+          )
             return;
           event.cancel = true;
           if (

@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import { GameMode, system, world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { ErrorHandler } from "../../core/errors.js";
@@ -46,7 +47,11 @@ export function playerTeleporter(services: {
           const player = event.player;
           if (
             !player.isSneaking ||
-            event.itemStack?.typeId !== "minecraft:ender_pearl"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "player_teleporter",
+              "minecraft:ender_pearl",
+            )
           )
             return;
           const mode = player.getGameMode();

@@ -18,6 +18,8 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
+      export * from "./src/core/feature-item.ts";
+      export * from "./src/features/auto-replant/crops.ts";
       export * from "./src/features/portable-anvil/repair.ts";
       export * from "./src/features/disenchanter/rules.ts";
       export * from "./src/features/sleeping-bag/votes.ts";
@@ -567,4 +569,40 @@ test("disenchanter keeps curses and compares enchantments independent of order",
       { id: "a", level: 1 },
     ]),
   );
+});
+
+test("feature items accept their custom identifier and the original control", () => {
+  assert.equal(
+    core.isFeatureItem(
+      "openessentials:ore_scanner",
+      "ore_scanner",
+      "minecraft:spyglass",
+    ),
+    true,
+  );
+  assert.equal(
+    core.isFeatureItem(
+      "minecraft:spyglass",
+      "ore_scanner",
+      "minecraft:spyglass",
+    ),
+    true,
+  );
+  assert.equal(
+    core.isFeatureItem(
+      "openessentials:teleporter",
+      "ore_scanner",
+      "minecraft:spyglass",
+    ),
+    false,
+  );
+});
+
+test("auto replant only recognizes mature supported crops", () => {
+  assert.equal(
+    core.matureCrop("minecraft:wheat", 7).seed,
+    "minecraft:wheat_seeds",
+  );
+  assert.equal(core.matureCrop("minecraft:carrots", 6), undefined);
+  assert.equal(core.matureCrop("minecraft:stone", 7), undefined);
 });

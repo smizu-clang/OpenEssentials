@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import { system, world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { ErrorHandler } from "../../core/errors.js";
@@ -51,7 +52,11 @@ export function oreScanner(services: {
             if (
               !event.isFirstEvent ||
               !player.isSneaking ||
-              event.beforeItemStack?.typeId !== "minecraft:spyglass"
+              !isFeatureItem(
+                event.beforeItemStack?.typeId,
+                "ore_scanner",
+                "minecraft:spyglass",
+              )
             )
               return;
             const id = player.id;

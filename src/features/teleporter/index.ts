@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import { GameMode, system, world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { PlayerDataManager } from "../../core/data.js";
@@ -46,7 +47,11 @@ export function teleporter(services: {
           const player = event.player;
           if (
             !player.isSneaking ||
-            event.itemStack?.typeId !== "minecraft:ender_eye"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "teleporter",
+              "minecraft:ender_eye",
+            )
           )
             return;
           const mode = player.getGameMode();

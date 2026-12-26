@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import {
   EntityInventoryComponent,
   GameMode,
@@ -51,7 +52,11 @@ export function storageSatchel(services: {
           if (
             !player.isSneaking ||
             player.getGameMode() !== GameMode.Survival ||
-            event.itemStack?.typeId !== "minecraft:chest"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "storage_satchel",
+              "minecraft:chest",
+            )
           )
             return;
           event.cancel = true;
