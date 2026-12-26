@@ -14,6 +14,7 @@ const bundle = await build({
       export * from "./src/core/localization.ts";
       export * from "./src/core/ui.ts";
       export * from "./src/features/tree-breaker/column.ts";
+      export * from "./src/features/block-inspector/format.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -253,4 +254,13 @@ test("tree breaker only follows contiguous matching logs above the broken block"
   );
   assert.equal(core.isAxe("minecraft:iron_axe"), true);
   assert.equal(core.isAxe("minecraft:iron_pickaxe"), false);
+});
+
+test("inspector formats states deterministically and preserves unknown placeholders", () => {
+  assert.equal(core.formatStates({ z: true, a: 2 }), "a=2, z=true");
+  assert.equal(core.formatStates({}), "");
+  assert.equal(
+    core.fillTemplate("{type} {missing}", { type: "minecraft:stone" }),
+    "minecraft:stone {missing}",
+  );
 });
