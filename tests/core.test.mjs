@@ -17,6 +17,9 @@ const bundle = await build({
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
+      export * from "./src/features/debug-stick/states.ts";
+      export * from "./src/features/double-door/pair.ts";
+      export * from "./src/features/xp-satchel/balance.ts";
       export * from "./src/features/circle-template/circle.ts";
       export * from "./src/features/ore-scanner/scan.ts";
       export * from "./src/features/ore-breaker/ores.ts";
@@ -388,4 +391,35 @@ test("ore breaker checks tool tiers and silk touch drops", () => {
     "minecraft:deepslate_iron_ore",
   );
   assert.equal(core.oreAmount("minecraft:lapis_ore", true), 1);
+});
+
+test("XP satchel transfers respect balance and capacity", () => {
+  assert.equal(core.readBalance(-1), undefined);
+  assert.equal(core.readBalance(undefined), 0);
+  assert.equal(core.transferAmount(999990, 100, true), 10);
+  assert.equal(core.transferAmount(30, 0, false), 30);
+  assert.equal(core.transferAmount(0, 25, true), 25);
+  assert.equal(core.transferAmount(0, 0, false), 0);
+});
+
+test("debug state cycling respects value types and wraps", () => {
+  assert.equal(core.nextState([false, true], false), true);
+  assert.equal(core.nextState([0, 1, 2], 2), 0);
+  assert.equal(core.nextState(["north", "south"], "east"), undefined);
+  assert.equal(core.nextState([true], true), undefined);
+});
+
+test("double door pairing requires matching direction and opposite hinges", () => {
+  const first = {
+    direction: 2,
+    door_hinge_bit: false,
+    upper_block_bit: false,
+    open_bit: true,
+  };
+  const second = { ...first, door_hinge_bit: true };
+  assert.equal(core.isPair(first, second), true);
+  assert.equal(core.isPair(first, first), false);
+  assert.equal(core.isPair(first, { ...second, direction: 1 }), false);
+  assert.equal(core.isPair(first, { ...second, upper_block_bit: true }), false);
+  assert.equal(core.isDoor("minecraft:iron_door"), false);
 });

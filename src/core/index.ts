@@ -1,4 +1,8 @@
 import { system, world } from "@minecraft/server";
+import { doubleDoor } from "../features/double-door/index.js";
+import { debugStick } from "../features/debug-stick/index.js";
+import { airBladder } from "../features/air-bladder/index.js";
+import { xpSatchel } from "../features/xp-satchel/index.js";
 import { sandBreaker } from "../features/sand-breaker/index.js";
 import { stoneBreaker } from "../features/stone-breaker/index.js";
 import { leavesBreaker } from "../features/leaves-breaker/index.js";
@@ -69,6 +73,15 @@ features.register(sandBreaker({ events, errors }));
 features.register(leavesBreaker({ events, errors }));
 
 features.register(oreBreaker({ events, errors }));
+
+features.register(
+  xpSatchel({ events, cooldowns, playerData, localization, ui, errors }),
+);
+
+features.register(debugStick({ events, cooldowns, localization, ui, errors }));
+features.register(airBladder({ events, cooldowns, localization }));
+
+features.register(doubleDoor({ events }));
 
 let initialized = false;
 
