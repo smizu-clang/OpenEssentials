@@ -20,6 +20,7 @@ const bundle = await build({
       export * from "./src/features/circle-template/circle.ts";
       export * from "./src/features/ore-scanner/scan.ts";
       export * from "./src/features/chunk-borders/borders.ts";
+      export * from "./src/features/tool-replacement/selection.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -331,5 +332,22 @@ test("chunk borders handle negative coordinates and contain 60 unique blocks", (
   assert.equal(new Set(points.map(({ x, z }) => `${x},${z}`)).size, 60);
   assert.ok(
     points.every(({ x, z }) => x >= -16 && x <= -1 && z >= 16 && z <= 31),
+  );
+});
+
+test("tool replacement selects an identical tool only when the hand is empty", () => {
+  const type = "minecraft:iron_pickaxe";
+  const slots = [undefined, "minecraft:stone_pickaxe", type];
+  assert.equal(
+    core.replacementSlot(type, 0, slots.length, (i) => slots[i]),
+    2,
+  );
+  assert.equal(
+    core.replacementSlot(type, 1, slots.length, (i) => slots[i]),
+    undefined,
+  );
+  assert.equal(
+    core.replacementSlot("minecraft:stone", 0, slots.length, (i) => slots[i]),
+    undefined,
   );
 });

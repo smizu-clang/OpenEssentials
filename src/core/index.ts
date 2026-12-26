@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { toolReplacement } from "../features/tool-replacement/index.js";
 import { chunkBorders } from "../features/chunk-borders/index.js";
 import { oreScanner } from "../features/ore-scanner/index.js";
 import { circleTemplate } from "../features/circle-template/index.js";
@@ -56,6 +57,8 @@ features.register(
   oreScanner({ events, cooldowns, settings, localization, errors }),
 );
 features.register(chunkBorders({ events, cooldowns, localization }));
+
+features.register(toolReplacement({ events }));
 
 let initialized = false;
 
