@@ -4,6 +4,7 @@ import { stoneBreaker } from "../features/stone-breaker/index.js";
 import { leavesBreaker } from "../features/leaves-breaker/index.js";
 import { toolReplacement } from "../features/tool-replacement/index.js";
 import { chunkBorders } from "../features/chunk-borders/index.js";
+import { oreBreaker } from "../features/ore-breaker/index.js";
 import { oreScanner } from "../features/ore-scanner/index.js";
 import { circleTemplate } from "../features/circle-template/index.js";
 import { checkpoint } from "../features/checkpoint/index.js";
@@ -66,6 +67,8 @@ features.register(toolReplacement({ events }));
 features.register(stoneBreaker({ events, errors }));
 features.register(sandBreaker({ events, errors }));
 features.register(leavesBreaker({ events, errors }));
+
+features.register(oreBreaker({ events, errors }));
 
 let initialized = false;
 

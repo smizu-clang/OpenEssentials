@@ -19,6 +19,7 @@ const bundle = await build({
       export * from "./src/core/location.ts";
       export * from "./src/features/circle-template/circle.ts";
       export * from "./src/features/ore-scanner/scan.ts";
+      export * from "./src/features/ore-breaker/ores.ts";
       export * from "./src/features/chunk-borders/borders.ts";
       export * from "./src/features/connected-breaker/positions.ts";
       export * from "./src/features/tool-replacement/selection.ts";
@@ -359,4 +360,32 @@ test("connected breaker uses six neighbors and a Manhattan distance limit", () =
   assert.equal(adjacent.length, 6);
   assert.ok(adjacent.every((point) => core.withinRange(origin, point, 1)));
   assert.equal(core.withinRange(origin, { x: 2, y: 2, z: 1 }, 4), false);
+});
+
+test("ore breaker checks tool tiers and silk touch drops", () => {
+  assert.equal(
+    core.canHarvest("minecraft:diamond_ore", "minecraft:stone_pickaxe"),
+    false,
+  );
+  assert.equal(
+    core.canHarvest("minecraft:diamond_ore", "minecraft:iron_pickaxe"),
+    true,
+  );
+  assert.equal(
+    core.canHarvest("minecraft:ancient_debris", "minecraft:iron_pickaxe"),
+    false,
+  );
+  assert.equal(
+    core.canHarvest("minecraft:ancient_debris", "minecraft:diamond_pickaxe"),
+    true,
+  );
+  assert.equal(
+    core.oreDrop("minecraft:deepslate_iron_ore", false),
+    "minecraft:raw_iron",
+  );
+  assert.equal(
+    core.oreDrop("minecraft:deepslate_iron_ore", true),
+    "minecraft:deepslate_iron_ore",
+  );
+  assert.equal(core.oreAmount("minecraft:lapis_ore", true), 1);
 });

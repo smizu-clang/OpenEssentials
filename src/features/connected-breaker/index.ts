@@ -19,6 +19,8 @@ export function connectedBreaker(
     matches(type: string): boolean;
     tool(type: string): boolean;
     drop(type: string, silkTouch: boolean): string;
+    amount?(type: string, silkTouch: boolean): number;
+    canHarvest?(type: string, tool: string): boolean;
   },
   services: { events: EventManager; errors: ErrorHandler },
 ): Feature {
@@ -90,7 +92,12 @@ export function connectedBreaker(
                   enchantments?.getEnchantment("unbreaking")?.level ?? 0;
                 const silk =
                   (enchantments?.getEnchantment("silk_touch")?.level ?? 0) > 0;
-                const drop = new ItemStack(config.drop(type, silk), 1);
+                if (config.canHarvest && !config.canHarvest(type, tool.typeId))
+                  return;
+                const drop = new ItemStack(
+                  config.drop(type, silk),
+                  config.amount?.(type, silk) ?? 1,
+                );
                 let exhausted = false;
                 if (
                   !durability.unbreakable &&
