@@ -6,7 +6,7 @@ import {
   type LocalizationManager,
 } from "../../core/localization.js";
 import type { Feature } from "../../core/registry.js";
-import { locationRecord, parseLocation } from "./location.js";
+import { locationRecord, parseLocation } from "../../core/location.js";
 
 export function deathWaypoint(services: {
   events: EventManager;

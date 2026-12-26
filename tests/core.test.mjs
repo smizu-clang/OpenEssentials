@@ -16,7 +16,7 @@ const bundle = await build({
       export * from "./src/features/tree-breaker/column.ts";
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
-      export * from "./src/features/death-waypoint/location.ts";
+      export * from "./src/core/location.ts";
     `,
     resolveDir: process.cwd(),
   },

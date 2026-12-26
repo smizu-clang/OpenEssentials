@@ -1,4 +1,4 @@
-import type { JsonObject } from "../../core/data.js";
+import type { JsonObject } from "./data.js";
 
 export interface SavedLocation {
   dimension: string;

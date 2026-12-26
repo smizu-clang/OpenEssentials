@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { checkpoint } from "../features/checkpoint/index.js";
 import { deathWaypoint } from "../features/death-waypoint/index.js";
 import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
@@ -40,6 +41,9 @@ features.register(treeBreaker({ events, settings, errors }));
 features.register(blockInspector({ events, cooldowns, localization }));
 features.register(measuringTape({ events, cooldowns, localization }));
 features.register(deathWaypoint({ events, playerData, localization }));
+features.register(
+  checkpoint({ events, cooldowns, playerData, localization, ui, errors }),
+);
 
 let initialized = false;
 
