@@ -16,6 +16,7 @@ const bundle = await build({
       export * from "./src/features/tree-breaker/column.ts";
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
+      export * from "./src/features/death-waypoint/location.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -284,4 +285,12 @@ test("measurements isolate players and dimensions and reset after completion", (
   measurements.clear("b");
   assert.equal(measurements.select("b", "nether", origin), undefined);
   assert.equal(measurements.select("a", "overworld", origin), undefined);
+});
+
+test("saved locations reject malformed data and preserve coordinates", () => {
+  const location = { dimension: "minecraft:nether", x: -10, y: 64, z: 3 };
+  assert.deepEqual(core.parseLocation(core.locationRecord(location)), location);
+  assert.equal(core.parseLocation({ ...location, x: NaN }), undefined);
+  assert.equal(core.parseLocation({ ...location, dimension: "" }), undefined);
+  assert.equal(core.parseLocation(null), undefined);
 });
