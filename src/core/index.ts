@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { storageSatchel } from "../features/storage-satchel/index.js";
 import { sortingStick } from "../features/sorting-stick/index.js";
 import { incinerator } from "../features/incinerator/index.js";
 import { doubleDoor } from "../features/double-door/index.js";
@@ -108,6 +109,10 @@ features.register(superSponge({ events, cooldowns, localization, errors }));
 
 features.register(sortingStick({ events, cooldowns, localization, errors }));
 features.register(incinerator({ events, cooldowns, localization, ui, errors }));
+
+features.register(
+  storageSatchel({ events, cooldowns, playerData, localization, ui, errors }),
+);
 
 let initialized = false;
 

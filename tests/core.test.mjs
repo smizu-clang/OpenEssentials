@@ -19,6 +19,7 @@ const bundle = await build({
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
       export * from "./src/features/sorting-stick/order.ts";
+      export * from "./src/features/storage-satchel/storage.ts";
       export * from "./src/features/big-bucket/storage.ts";
       export * from "./src/features/debug-stick/states.ts";
       export * from "./src/features/elevator/search.ts";
@@ -505,4 +506,13 @@ test("sorting swaps preserve all slots and move empty slots last", () => {
   for (const [a, b] of core.sortSwaps(types))
     [types[a], types[b]] = [types[b], types[a]];
   assert.deepEqual(types, ["a", "a", "b", "z", undefined]);
+});
+
+test("storage satchel validates capacity and preserves balances", () => {
+  const stored = core.depositStack({}, "minecraft:stone", 64);
+  assert.deepEqual(stored, { "minecraft:stone": 64 });
+  assert.equal(core.depositStack(stored, "minecraft:stone", 2000), undefined);
+  assert.equal(core.parseStorage({ "minecraft:stone": -1 }), undefined);
+  assert.deepEqual(core.withdrawStack(stored, "minecraft:stone", 64), {});
+  assert.equal(core.withdrawStack(stored, "minecraft:stone", 65), undefined);
 });
