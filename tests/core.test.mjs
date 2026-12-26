@@ -15,6 +15,7 @@ const bundle = await build({
       export * from "./src/core/ui.ts";
       export * from "./src/features/tree-breaker/column.ts";
       export * from "./src/features/block-inspector/format.ts";
+      export * from "./src/features/measuring-tape/measurement.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -263,4 +264,24 @@ test("inspector formats states deterministically and preserves unknown placehold
     core.fillTemplate("{type} {missing}", { type: "minecraft:stone" }),
     "minecraft:stone {missing}",
   );
+});
+
+test("measurements isolate players and dimensions and reset after completion", () => {
+  const measurements = new core.Measurements();
+  const origin = { x: 0, y: 0, z: 0 };
+  assert.equal(measurements.select("a", "overworld", origin), undefined);
+  assert.equal(measurements.select("b", "overworld", origin), undefined);
+  assert.deepEqual(
+    measurements.select("a", "overworld", { x: 3, y: 4, z: 0 }),
+    {
+      x: 3,
+      y: 4,
+      z: 0,
+      distance: 5,
+    },
+  );
+  assert.equal(measurements.select("b", "nether", origin), undefined);
+  measurements.clear("b");
+  assert.equal(measurements.select("b", "nether", origin), undefined);
+  assert.equal(measurements.select("a", "overworld", origin), undefined);
 });

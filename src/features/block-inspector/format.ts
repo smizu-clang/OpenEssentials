@@ -6,12 +6,3 @@ export function formatStates(
     .map(([key, value]) => `${key}=${String(value)}`)
     .join(", ");
 }
-
-export function fillTemplate(
-  template: string,
-  values: Readonly<Record<string, string>>,
-): string {
-  return template.replace(/\{([a-z]+)\}/g, (match, key: string) =>
-    Object.hasOwn(values, key) ? (values[key] ?? match) : match,
-  );
-}

@@ -33,3 +33,12 @@ export class LocalizationManager {
     return this.settings.set(languageSetting, language, player);
   }
 }
+
+export function fillTemplate(
+  template: string,
+  values: Readonly<Record<string, string>>,
+): string {
+  return template.replace(/\{([a-z]+)\}/g, (match, key: string) =>
+    Object.hasOwn(values, key) ? (values[key] ?? match) : match,
+  );
+}

@@ -1,9 +1,12 @@
 import { world } from "@minecraft/server";
 import type { CooldownManager } from "../../core/cooldown.js";
 import type { EventManager } from "../../core/events.js";
-import type { LocalizationManager } from "../../core/localization.js";
+import {
+  fillTemplate,
+  type LocalizationManager,
+} from "../../core/localization.js";
 import type { Feature } from "../../core/registry.js";
-import { fillTemplate, formatStates } from "./format.js";
+import { formatStates } from "./format.js";
 
 export function blockInspector(services: {
   events: EventManager;

@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
 import { treeBreaker } from "../features/tree-breaker/index.js";
 import { CooldownManager } from "./cooldown.js";
@@ -36,6 +37,7 @@ export const services = {
 
 features.register(treeBreaker({ events, settings, errors }));
 features.register(blockInspector({ events, cooldowns, localization }));
+features.register(measuringTape({ events, cooldowns, localization }));
 
 let initialized = false;
 
