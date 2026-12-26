@@ -1,4 +1,6 @@
 import { system, world } from "@minecraft/server";
+import { chunkBorders } from "../features/chunk-borders/index.js";
+import { oreScanner } from "../features/ore-scanner/index.js";
 import { circleTemplate } from "../features/circle-template/index.js";
 import { checkpoint } from "../features/checkpoint/index.js";
 import { deathWaypoint } from "../features/death-waypoint/index.js";
@@ -49,6 +51,11 @@ features.register(
 features.register(
   circleTemplate({ events, cooldowns, localization, ui, errors }),
 );
+
+features.register(
+  oreScanner({ events, cooldowns, settings, localization, errors }),
+);
+features.register(chunkBorders({ events, cooldowns, localization }));
 
 let initialized = false;
 

@@ -18,6 +18,8 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/features/circle-template/circle.ts";
+      export * from "./src/features/ore-scanner/scan.ts";
+      export * from "./src/features/chunk-borders/borders.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -310,4 +312,24 @@ test("circle templates are symmetric, unique and bounded", () => {
   }
   assert.deepEqual(core.circleOffsets(17), []);
   assert.deepEqual(core.circleOffsets(1.5), []);
+});
+
+test("ore scan has bounded coverage and recognizes ore types", () => {
+  const center = { x: 0, y: 64, z: 0 };
+  assert.equal([...core.scanPositions(center, 4)].length, 729);
+  assert.equal([...core.scanPositions(center, 5)].length, 0);
+  assert.equal(core.isOre("minecraft:deepslate_diamond_ore"), true);
+  assert.equal(core.isOre("minecraft:stone"), false);
+});
+
+test("chunk borders handle negative coordinates and contain 60 unique blocks", () => {
+  assert.equal(core.chunkOrigin(-1), -16);
+  assert.equal(core.chunkOrigin(-17), -32);
+  assert.equal(core.chunkOrigin(16), 16);
+  const points = core.chunkBorder(-1, 17);
+  assert.equal(points.length, 60);
+  assert.equal(new Set(points.map(({ x, z }) => `${x},${z}`)).size, 60);
+  assert.ok(
+    points.every(({ x, z }) => x >= -16 && x <= -1 && z >= 16 && z <= 31),
+  );
 });
