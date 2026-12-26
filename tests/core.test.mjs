@@ -17,6 +17,7 @@ const bundle = await build({
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
+      export * from "./src/core/recipes.ts";
       export * from "./src/features/debug-stick/states.ts";
       export * from "./src/features/elevator/search.ts";
       export * from "./src/features/repairable-anvil/repair.ts";
@@ -454,4 +455,26 @@ test("elevator stops at unloaded blocks and searches within range", () => {
   assert.equal(core.repairedAnvil("minecraft:anvil"), undefined);
   assert.equal(core.repairedDamage("minecraft:anvil", 2), 1);
   assert.equal(core.repairedDamage("minecraft:anvil", 0), undefined);
+});
+
+test("recipe planning handles split stacks and repeated ingredients", () => {
+  const slots = [
+    { type: "planks", amount: 2 },
+    undefined,
+    { type: "planks", amount: 3 },
+  ];
+  assert.deepEqual(
+    [...core.planIngredients(slots, [{ type: "planks", amount: 4 }])],
+    [
+      [0, 2],
+      [2, 2],
+    ],
+  );
+  assert.equal(
+    core.planIngredients(slots, [
+      { type: "planks", amount: 3 },
+      { type: "planks", amount: 3 },
+    ]),
+    undefined,
+  );
 });
