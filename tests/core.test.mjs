@@ -17,6 +17,7 @@ const bundle = await build({
       export * from "./src/features/block-inspector/format.ts";
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
+      export * from "./src/features/circle-template/circle.ts";
     `,
     resolveDir: process.cwd(),
   },
@@ -293,4 +294,20 @@ test("saved locations reject malformed data and preserve coordinates", () => {
   assert.equal(core.parseLocation({ ...location, x: NaN }), undefined);
   assert.equal(core.parseLocation({ ...location, dimension: "" }), undefined);
   assert.equal(core.parseLocation(null), undefined);
+});
+
+test("circle templates are symmetric, unique and bounded", () => {
+  for (let radius = 1; radius <= 16; radius++) {
+    const points = core.circleOffsets(radius);
+    const keys = new Set(points.map(({ x, z }) => `${x},${z}`));
+    assert.equal(keys.size, points.length);
+    assert.ok(keys.has(`${radius},0`));
+    for (const { x, z } of points) {
+      assert.ok(keys.has(`${-x},${z}`));
+      assert.ok(keys.has(`${z},${x}`));
+      assert.ok(Math.abs(x) <= radius && Math.abs(z) <= radius);
+    }
+  }
+  assert.deepEqual(core.circleOffsets(17), []);
+  assert.deepEqual(core.circleOffsets(1.5), []);
 });

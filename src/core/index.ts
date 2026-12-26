@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { circleTemplate } from "../features/circle-template/index.js";
 import { checkpoint } from "../features/checkpoint/index.js";
 import { deathWaypoint } from "../features/death-waypoint/index.js";
 import { measuringTape } from "../features/measuring-tape/index.js";
@@ -43,6 +44,10 @@ features.register(measuringTape({ events, cooldowns, localization }));
 features.register(deathWaypoint({ events, playerData, localization }));
 features.register(
   checkpoint({ events, cooldowns, playerData, localization, ui, errors }),
+);
+
+features.register(
+  circleTemplate({ events, cooldowns, localization, ui, errors }),
 );
 
 let initialized = false;
