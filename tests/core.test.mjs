@@ -18,6 +18,10 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
+      export * from "./src/features/portable-anvil/repair.ts";
+      export * from "./src/features/disenchanter/rules.ts";
+      export * from "./src/features/sleeping-bag/votes.ts";
+      export * from "./src/features/oxidant/stages.ts";
       export * from "./src/features/sorting-stick/order.ts";
       export * from "./src/features/storage-satchel/storage.ts";
       export * from "./src/features/big-bucket/storage.ts";
@@ -515,4 +519,52 @@ test("storage satchel validates capacity and preserves balances", () => {
   assert.equal(core.parseStorage({ "minecraft:stone": -1 }), undefined);
   assert.deepEqual(core.withdrawStack(stored, "minecraft:stone", 64), {});
   assert.equal(core.withdrawStack(stored, "minecraft:stone", 65), undefined);
+});
+
+test("portable anvil repairs from the remaining durability of a spare", () => {
+  assert.equal(core.combinedToolDamage(80, 60, 100), 40);
+  assert.equal(core.combinedToolDamage(10, 0, 100), 0);
+  assert.equal(core.combinedToolDamage(10, 100, 100), undefined);
+  assert.equal(core.combinedToolDamage(-1, 0, 100), undefined);
+});
+
+test("sleep votes expire and only count current players", () => {
+  const votes = new Map([
+    ["a", 20],
+    ["b", 5],
+    ["c", 30],
+  ]);
+  assert.equal(core.activeVotes(votes, ["a", "b"], 10), 1);
+  assert.deepEqual([...votes.keys()], ["a"]);
+  assert.equal(core.isNight(13000), true);
+  assert.equal(core.isBed("minecraft:red_bed"), true);
+});
+
+test("oxidant advances only unwaxed copper", () => {
+  assert.equal(
+    core.oxidized("minecraft:copper_block"),
+    "minecraft:exposed_copper",
+  );
+  assert.equal(core.oxidized("minecraft:oxidized_copper"), undefined);
+  assert.equal(core.oxidized("minecraft:waxed_copper"), undefined);
+});
+
+test("disenchanter keeps curses and compares enchantments independent of order", () => {
+  assert.deepEqual(
+    core.removableEnchantments([
+      "minecraft:efficiency",
+      "minecraft:vanishing_curse",
+    ]),
+    ["minecraft:efficiency"],
+  );
+  assert.equal(
+    core.enchantmentSignature([
+      { id: "a", level: 1 },
+      { id: "b", level: 2 },
+    ]),
+    core.enchantmentSignature([
+      { id: "b", level: 2 },
+      { id: "a", level: 1 },
+    ]),
+  );
 });

@@ -1,6 +1,11 @@
 import { system, world } from "@minecraft/server";
 import { teleporter } from "../features/teleporter/index.js";
 import { playerTeleporter } from "../features/player-teleporter/index.js";
+import { sleepingBag } from "../features/sleeping-bag/index.js";
+import { oxidant } from "../features/oxidant/index.js";
+import { rottenFleshSmoking } from "../features/rotten-flesh-smoking/index.js";
+import { disenchanter } from "../features/disenchanter/index.js";
+import { portableAnvil } from "../features/portable-anvil/index.js";
 import { universalRemote } from "../features/universal-remote/index.js";
 import { storageSatchel } from "../features/storage-satchel/index.js";
 import { sortingStick } from "../features/sorting-stick/index.js";
@@ -126,6 +131,20 @@ features.register(
 
 features.register(
   universalRemote({ events, cooldowns, playerData, localization, ui, errors }),
+);
+
+features.register(
+  portableAnvil({ events, cooldowns, localization, ui, errors }),
+);
+
+features.register(sleepingBag({ events, cooldowns, localization, errors }));
+features.register(oxidant({ events, cooldowns, errors }));
+features.register(
+  rottenFleshSmoking({ events, cooldowns, localization, ui, errors }),
+);
+
+features.register(
+  disenchanter({ events, cooldowns, localization, ui, errors }),
 );
 
 let initialized = false;
