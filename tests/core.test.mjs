@@ -18,6 +18,7 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
+      export * from "./src/features/big-bucket/storage.ts";
       export * from "./src/features/debug-stick/states.ts";
       export * from "./src/features/elevator/search.ts";
       export * from "./src/features/repairable-anvil/repair.ts";
@@ -475,6 +476,25 @@ test("recipe planning handles split stacks and repeated ingredients", () => {
       { type: "planks", amount: 3 },
       { type: "planks", amount: 3 },
     ]),
+    undefined,
+  );
+});
+
+test("big bucket validates capacity and never mixes fluids", () => {
+  const empty = core.readBucket({});
+  const water = core.fillBucket(empty, "minecraft:water");
+  assert.deepEqual(water, { fluid: "minecraft:water", amount: 1 });
+  assert.equal(core.fillBucket(water, "minecraft:lava"), undefined);
+  assert.equal(
+    core.fillBucket(
+      { fluid: "minecraft:water", amount: 16 },
+      "minecraft:water",
+    ),
+    undefined,
+  );
+  assert.deepEqual(core.emptyBucket(water), empty);
+  assert.equal(
+    core.readBucket({ fluid: "minecraft:water", amount: 17 }),
     undefined,
   );
 });

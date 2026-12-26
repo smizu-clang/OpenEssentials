@@ -2,6 +2,8 @@ import { system, world } from "@minecraft/server";
 import { doubleDoor } from "../features/double-door/index.js";
 import { debugStick } from "../features/debug-stick/index.js";
 import { airBladder } from "../features/air-bladder/index.js";
+import { bigBucket } from "../features/big-bucket/index.js";
+import { superSponge } from "../features/super-sponge/index.js";
 import { portableCrafting } from "../features/portable-crafting/index.js";
 import { portableFurnace } from "../features/portable-furnace/index.js";
 import { elevator } from "../features/elevator/index.js";
@@ -96,6 +98,11 @@ features.register(
 features.register(
   portableFurnace({ events, cooldowns, localization, ui, errors }),
 );
+
+features.register(
+  bigBucket({ events, cooldowns, playerData, localization, errors }),
+);
+features.register(superSponge({ events, cooldowns, localization, errors }));
 
 let initialized = false;
 
