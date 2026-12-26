@@ -1,3 +1,8 @@
+item.openessentials:capture_cube.name=Capture Cube
+item.openessentials:admin_remote.name=Admin Remote
+item.openessentials:world_anchor.name=World Anchor
+item.openessentials:portable_ender_chest.name=Portable Ender Chest
+item.openessentials:spawner.name=Spawner
 item.openessentials:universal_remote.name=Universal Remote
 item.openessentials:ore_scanner.name=Ore Scanner
 item.openessentials:storage_satchel.name=Storage Satchel

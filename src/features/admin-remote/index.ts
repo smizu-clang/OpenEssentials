@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import { PlayerPermissionLevel, system, world } from "@minecraft/server";
 import type { CheckpointStore } from "../../core/checkpoints.js";
 import type { CooldownManager } from "../../core/cooldown.js";
@@ -51,7 +52,11 @@ export function adminRemote(services: {
           if (
             !player.isSneaking ||
             player.playerPermissionLevel !== PlayerPermissionLevel.Operator ||
-            event.itemStack?.typeId !== "minecraft:command_block" ||
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "admin_remote",
+              "minecraft:command_block",
+            ) ||
             services.features.state("clear_checkpoints") !== "active"
           )
             return;

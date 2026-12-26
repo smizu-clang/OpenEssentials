@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import {
   EntityEnderInventoryComponent,
   EntityInventoryComponent,
@@ -48,7 +49,11 @@ export function portableEnderChest(services: {
           if (
             !player.isSneaking ||
             player.getGameMode() !== GameMode.Survival ||
-            event.itemStack?.typeId !== "minecraft:ender_chest"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "portable_ender_chest",
+              "minecraft:ender_chest",
+            )
           )
             return;
           event.cancel = true;

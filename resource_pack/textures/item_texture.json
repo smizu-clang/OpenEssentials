@@ -2,6 +2,21 @@
   "resource_pack_name": "openessentials",
   "texture_name": "atlas.items",
   "texture_data": {
+    "openessentials_capture_cube": {
+      "textures": "textures/items/openessentials/capture_cube"
+    },
+    "openessentials_admin_remote": {
+      "textures": "textures/items/openessentials/admin_remote"
+    },
+    "openessentials_world_anchor": {
+      "textures": "textures/items/openessentials/world_anchor"
+    },
+    "openessentials_portable_ender_chest": {
+      "textures": "textures/items/openessentials/portable_ender_chest"
+    },
+    "openessentials_spawner": {
+      "textures": "textures/items/openessentials/spawner"
+    },
     "openessentials_universal_remote": {
       "textures": "textures/items/openessentials/universal_remote"
     },

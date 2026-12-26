@@ -108,6 +108,31 @@ def draw(kind):
             c.rect(2, 4, 13, 6, "light")
             c.rect(6, 7, 9, 9, "metal")
             c.rect(4, 10, 11, 11, "light")
+    elif kind == "capture_cube":
+        c.rect(3, 4, 12, 12, "teal")
+        c.rect(4, 5, 11, 11, "dark")
+        c.line(4, 5, 11, 5, "mint")
+        c.gem(8, 6, "teal", "mint")
+        c.line(3, 4, 6, 2, "light")
+        c.line(6, 2, 13, 2, "light")
+        c.line(13, 2, 12, 4, "metal")
+    elif kind in ("admin_remote", "world_anchor"):
+        c.rect(4, 3, 11, 13, "metal")
+        c.rect(5, 4, 10, 8, "dark")
+        c.gem(8, 4, "red" if kind == "admin_remote" else "teal", "amber")
+        c.rect(6, 10, 9, 11, "gold")
+    elif kind == "portable_ender_chest":
+        c.rect(3, 6, 12, 12, "dark")
+        c.rect(4, 4, 11, 7, "violet")
+        c.rect(4, 9, 11, 11, "teal")
+        c.rect(7, 7, 8, 10, "gold")
+    elif kind == "spawner":
+        c.rect(3, 3, 12, 12, "dark")
+        c.rect(4, 4, 11, 11, "violet")
+        for x in (4, 7, 10):
+            c.line(x, 4, x, 11, "metal")
+        c.line(4, 7, 11, 7, "light")
+        c.dot(8, 9, "amber")
     elif kind == "mining_helmet":
         c.rect(4, 7, 11, 12, "metal")
         c.rect(5, 5, 10, 8, "light")
@@ -135,6 +160,11 @@ def draw(kind):
 
 
 ITEMS = {
+    "capture_cube": ("slime_ball", "Capture Cube", "キャプチャキューブ"),
+    "admin_remote": ("command_block", "Admin Remote", "管理用リモート"),
+    "world_anchor": ("lodestone", "World Anchor", "ワールドアンカー"),
+    "portable_ender_chest": ("ender_chest", "Portable Ender Chest", "携帯エンダーチェスト"),
+    "spawner": ("iron_bars", "Spawner", "スポナー"),
     "universal_remote": ("nether_star", "Universal Remote", "ユニバーサルリモート"),
     "ore_scanner": ("spyglass", "Ore Scanner", "鉱石スキャナー"),
     "storage_satchel": ("chest", "Storage Satchel", "収納サッチェル"),

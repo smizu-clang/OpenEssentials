@@ -36,6 +36,8 @@ import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
 import { treeBreaker } from "../features/tree-breaker/index.js";
 import { CheckpointStore } from "./checkpoints.js";
+import { breakableSpawners } from "../features/breakable-spawners/index.js";
+import { captureCube } from "../features/capture-cube/index.js";
 import { portableEnderChest } from "../features/portable-ender-chest/index.js";
 import { lavaReflow } from "../features/lava-reflow/index.js";
 import { worldAnchor } from "../features/world-anchor/index.js";
@@ -83,6 +85,17 @@ features.register(
 features.register(lavaReflow({ events, errors }));
 features.register(
   worldAnchor({ events, cooldowns, worldData, localization, errors }),
+);
+features.register(breakableSpawners({ events, errors, localization }));
+features.register(
+  captureCube({
+    events,
+    cooldowns,
+    playerData,
+    worldData,
+    localization,
+    errors,
+  }),
 );
 features.register(clearCheckpoints());
 features.register(

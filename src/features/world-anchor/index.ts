@@ -1,3 +1,4 @@
+import { isFeatureItem } from "../../core/feature-item.js";
 import {
   PlayerPermissionLevel,
   system,
@@ -134,7 +135,11 @@ export function worldAnchor(services: {
           if (
             !player.isSneaking ||
             player.playerPermissionLevel !== PlayerPermissionLevel.Operator ||
-            event.itemStack?.typeId !== "minecraft:lodestone"
+            !isFeatureItem(
+              event.itemStack?.typeId,
+              "world_anchor",
+              "minecraft:lodestone",
+            )
           )
             return;
           event.cancel = true;

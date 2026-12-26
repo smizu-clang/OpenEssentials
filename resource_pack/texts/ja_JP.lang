@@ -1,3 +1,8 @@
+item.openessentials:capture_cube.name=キャプチャキューブ
+item.openessentials:admin_remote.name=管理用リモート
+item.openessentials:world_anchor.name=ワールドアンカー
+item.openessentials:portable_ender_chest.name=携帯エンダーチェスト
+item.openessentials:spawner.name=スポナー
 item.openessentials:universal_remote.name=ユニバーサルリモート
 item.openessentials:ore_scanner.name=鉱石スキャナー
 item.openessentials:storage_satchel.name=収納サッチェル
