@@ -20,6 +20,7 @@ const bundle = await build({
       export * from "./src/features/circle-template/circle.ts";
       export * from "./src/features/ore-scanner/scan.ts";
       export * from "./src/features/chunk-borders/borders.ts";
+      export * from "./src/features/connected-breaker/positions.ts";
       export * from "./src/features/tool-replacement/selection.ts";
     `,
     resolveDir: process.cwd(),
@@ -350,4 +351,12 @@ test("tool replacement selects an identical tool only when the hand is empty", (
     core.replacementSlot("minecraft:stone", 0, slots.length, (i) => slots[i]),
     undefined,
   );
+});
+
+test("connected breaker uses six neighbors and a Manhattan distance limit", () => {
+  const origin = { x: 0, y: 0, z: 0 };
+  const adjacent = core.neighbors(origin);
+  assert.equal(adjacent.length, 6);
+  assert.ok(adjacent.every((point) => core.withinRange(origin, point, 1)));
+  assert.equal(core.withinRange(origin, { x: 2, y: 2, z: 1 }, 4), false);
 });

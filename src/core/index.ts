@@ -1,4 +1,7 @@
 import { system, world } from "@minecraft/server";
+import { sandBreaker } from "../features/sand-breaker/index.js";
+import { stoneBreaker } from "../features/stone-breaker/index.js";
+import { leavesBreaker } from "../features/leaves-breaker/index.js";
 import { toolReplacement } from "../features/tool-replacement/index.js";
 import { chunkBorders } from "../features/chunk-borders/index.js";
 import { oreScanner } from "../features/ore-scanner/index.js";
@@ -59,6 +62,10 @@ features.register(
 features.register(chunkBorders({ events, cooldowns, localization }));
 
 features.register(toolReplacement({ events }));
+
+features.register(stoneBreaker({ events, errors }));
+features.register(sandBreaker({ events, errors }));
+features.register(leavesBreaker({ events, errors }));
 
 let initialized = false;
 
