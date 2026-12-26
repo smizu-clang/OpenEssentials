@@ -1,223 +1,123 @@
 # OpenEssentials
 
-**A free and open utility add-on for Minecraft Bedrock Edition.**
+A free, open-source utility add-on for Minecraft Bedrock Edition.
 
-OpenEssentials is an independent utility add-on project designed to make Minecraft Bedrock Edition more convenient, flexible, and enjoyable.
-
-The project aims to provide useful gameplay utilities in one integrated add-on, with a modular architecture and a focus on compatibility and maintainability.
-
-**Development Status: Early Development**
-
-This project is currently under active development. Features and compatibility are subject to change.
+OpenEssentials is independently developed with modular TypeScript features and the stable Bedrock Script API. The project is in active development. In-game compatibility testing remains pending.
 
 ## Features
 
-Planned features:
+The current implementation includes the following utilities. See [docs](docs/) for controls, limitations, and verification notes.
 
-| Feature                   | Status  |
-| ------------------------- | ------- |
-| Repairable Anvil          | Planned |
-| Horizontal Slabs          | Planned |
-| Storage Satchel           | Planned |
-| Automatic Crop Replanting | Planned |
-| Portable Utilities        | Planned |
-| Ore Breaker               | Planned |
-| Tree Breaker              | Planned |
-| Ore Scanner               | Planned |
-| Mining Helmet             | Planned |
-| Universal Remote          | Planned |
-| Death Waypoint            | Planned |
-| Fake Blocks               | Planned |
-| Teleporter                | Planned |
+| Category        | Implemented                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Mining          | Ore Breaker, Stone Breaker, Sand Breaker, Tree Breaker, Leaves Breaker, Ore Scanner, Tool Replacement                                     |
+| Items           | Portable Crafting Table, Portable Furnace, Storage Satchel, XP Satchel, Sorting Stick, Incinerator, Air Bladder, Big Bucket, Super Sponge |
+| Travel          | Death Waypoint, Checkpoint, Universal Remote, Player Teleporter, Teleporter, Elevator, Measuring Tape, Circle Template                    |
+| Building        | Chunk Borders, Block Inspector, Debug Stick, Repairable Anvil                                                                             |
+| World utilities | Double Door Opening                                                                                                                       |
 
-More features may be added in the future.
+These are initial implementations. Several use existing Minecraft items as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
 
-## Platform and Compatibility
+Planned features include Mining Helmet, Paxels, Portable Ender Chest, Portable Anvil, Sleeping Bag, Oxidant, Rotten Flesh Smoking, Disenchanter, World Anchor, Horizontal Slabs, Fake Blocks, Flashlight, Capture Cube, Breakable Spawners, Bribe, Lava Reflow, Auto Updating Map, Admin Remote, and Clear Checkpoints.
 
-- Minecraft Bedrock Edition
-- Development target: Minecraft 26.71
-- Script API: `@minecraft/server` 2.12.0
-- Script API UI: `@minecraft/server-ui` 2.4.0
+## Compatibility
 
-Compatibility with the target game version has not yet been verified on a physical device.
+- Minecraft Bedrock Edition, target 26.71
+- `@minecraft/server` 2.12.0
+- `@minecraft/server-ui` 2.4.0
 
-## Installation
+Game behavior has not yet been verified on Windows, Android, or iOS.
 
-Pre-release builds are not available yet.
+## Build and install
 
-Installation instructions will be added when the first test release is ready.
+Use Node.js 26.14.0 and npm. From the repository root:
+
+```bash
+nvm use
+npm ci
+npm run check
+```
+
+The build creates `dist/OpenEssentials.mcaddon` and separate Behavior and Resource Pack archives. Open the `.mcaddon` with Minecraft Bedrock and enable the packs for a test world. Back up existing worlds before testing.
 
 ## Development
 
-### Requirements
+| Command                | Purpose                            |
+| ---------------------- | ---------------------------------- |
+| `npm run typecheck`    | TypeScript checking                |
+| `npm run lint`         | ESLint                             |
+| `npm run format:check` | Prettier check                     |
+| `npm run validate`     | Manifest validation                |
+| `npm test`             | Automated tests                    |
+| `npm run build`        | Bundle the script                  |
+| `npm run package`      | Package the current packs          |
+| `npm run check`        | Run all checks, build, and package |
 
-- Node.js 26.14.0
-- npm
-- TypeScript
-- Minecraft Bedrock Script API
-
-### Setup
-
-```bash
-git clone <repository-url>
-cd open-essentials
-npm install
-```
-
-### Available Commands
-
-| Command             | Description                      |
-| ------------------- | -------------------------------- |
-| `npm run typecheck` | Run TypeScript type checking     |
-| `npm run validate`  | Validate pack manifests          |
-| `npm run build`     | Build the add-on scripts         |
-| `npm run package`   | Generate Minecraft pack archives |
-| `npm run check`     | Run the complete build pipeline  |
-
-The packaged add-on is generated in the `dist/` directory.
-
-## Project Structure
-
-```text
-behavior_pack/    Minecraft Behavior Pack
-resource_pack/    Minecraft Resource Pack
-src/
-  core/           Core systems
-  features/       Feature modules
-  shared/         Shared utilities and types
-tools/
-  build/          Build and packaging tools
-  validation/     Validation tools
-docs/             Project documentation
-tests/            Tests
-```
-
-## Design Principles
-
-- Modular and maintainable architecture
-- Stable APIs whenever possible
-- No unnecessary experimental dependencies
-- Compatibility with Minecraft Bedrock Edition
-- Clear documentation
-- Independent implementation and original assets
-
-## Contributing
-
-Contribution guidelines will be published before accepting external contributions.
+`src/core/` contains shared services, `src/features/` contains feature modules, and `tests/` contains automated tests. Pack manifests live in `behavior_pack/` and `resource_pack/`. Build tools are in `tools/`.
 
 ## License
 
-License information will be announced separately.
+Apache-2.0. See [LICENSE](LICENSE).
 
 ---
 
 # OpenEssentials（日本語）
 
-**Minecraft Bedrock Edition向けの無料・オープンな便利機能アドオン。**
+Minecraft Bedrock Edition 向けの無料・オープンソースの便利機能アドオンです。
 
-OpenEssentialsは、Minecraft Bedrock Editionをより便利に、自由に、楽しく遊べるようにすることを目指す独立したアドオンプロジェクトです。
+TypeScript と安定版 Script API を使い、独立したモジュールとして開発しています。実機での動作確認は今後まとめて実施します。
 
-複数の便利機能を一つのアドオンに統合し、拡張性・保守性・互換性を重視したモジュール構造で開発します。
+## 実装状況
 
-**開発状況：初期開発段階**
+| 分類     | 実装済み                                                                                                                                  |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 採掘     | Ore Breaker、Stone Breaker、Sand Breaker、Tree Breaker、Leaves Breaker、Ore Scanner、Tool Replacement                                     |
+| アイテム | Portable Crafting Table、Portable Furnace、Storage Satchel、XP Satchel、Sorting Stick、Incinerator、Air Bladder、Big Bucket、Super Sponge |
+| 移動     | Death Waypoint、Checkpoint、Universal Remote、Player Teleporter、Teleporter、Elevator、Measuring Tape、Circle Template                    |
+| 建築     | Chunk Borders、Block Inspector、Debug Stick、Repairable Anvil                                                                             |
+| ワールド | Double Door Opening                                                                                                                       |
 
-現在開発中です。機能や対応バージョンは変更される可能性があります。
+各機能の操作方法と制約は [docs](docs/) を参照してください。既存アイテムを操作に使用する機能があります。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
 
-## 機能
+### 実装予定
 
-実装予定の機能：
-
-| 機能                 | 状態 |
-| -------------------- | ---- |
-| 修理可能な金床       | 予定 |
-| 横向きハーフブロック | 予定 |
-| 収納サッチェル       | 予定 |
-| 作物の自動植え直し   | 予定 |
-| 携帯型ユーティリティ | 予定 |
-| 鉱石採掘補助         | 予定 |
-| 一括伐採             | 予定 |
-| 鉱石スキャナー       | 予定 |
-| 採掘用ヘルメット     | 予定 |
-| ユニバーサルリモコン | 予定 |
-| 死亡地点記録         | 予定 |
-| 偽装ブロック         | 予定 |
-| テレポーター         | 予定 |
-
-今後、新しい機能を追加する可能性があります。
+Mining Helmet、Paxels、Portable Ender Chest、Portable Anvil、Sleeping Bag、Oxidant、Rotten Flesh Smoking、Disenchanter、World Anchor、Horizontal Slabs、Fake Blocks、Flashlight、Capture Cube、Breakable Spawners、Bribe、Lava Reflow、Auto Updating Map、Admin Remote、Clear Checkpoints。
 
 ## 対応環境
 
-- Minecraft Bedrock Edition
-- 開発対象：Minecraft 26.71
-- Script API：`@minecraft/server` 2.12.0
-- Script API UI：`@minecraft/server-ui` 2.4.0
+- Minecraft Bedrock Edition 開発対象 26.71
+- `@minecraft/server` 2.12.0
+- `@minecraft/server-ui` 2.4.0
 
-対象バージョンとの互換性は、実機での検証がまだ完了していません。
+Windows・Android・iOS での実機互換性は未確認です。
 
-## インストール
+## ビルドと導入
 
-現在、一般向けの配布ビルドはありません。
-
-最初のテスト版の準備ができ次第、インストール方法を公開します。
-
-## 開発環境
-
-### 必要な環境
-
-- Node.js 26.14.0
-- npm
-- TypeScript
-- Minecraft Bedrock Script API
-
-### セットアップ
+Node.js 26.14.0 と npm を使用します。リポジトリのルートで実行してください。
 
 ```bash
-git clone <repository-url>
-cd open-essentials
-npm install
+nvm use
+npm ci
+npm run check
 ```
 
-### コマンド
+`dist/OpenEssentials.mcaddon` と個別のパックが生成されます。`.mcaddon` を Minecraft Bedrock で開き、テスト用ワールドでパックを有効にしてください。既存ワールドのテスト前にはバックアップを取ってください。
 
-| コマンド            | 説明                       |
-| ------------------- | -------------------------- |
-| `npm run typecheck` | TypeScriptの型チェック     |
-| `npm run validate`  | パックのmanifest検証       |
-| `npm run build`     | アドオンスクリプトのビルド |
-| `npm run package`   | Minecraft用パックの生成    |
-| `npm run check`     | 全工程の一括実行           |
+## 開発
 
-生成されたアドオンは `dist/` に出力されます。
+| コマンド               | 内容                           |
+| ---------------------- | ------------------------------ |
+| `npm run typecheck`    | 型チェック                     |
+| `npm run lint`         | ESLint                         |
+| `npm run format:check` | Prettier の確認                |
+| `npm run validate`     | manifest 検証                  |
+| `npm test`             | 自動テスト                     |
+| `npm run build`        | スクリプトのビルド             |
+| `npm run package`      | パック生成                     |
+| `npm run check`        | 全検証とビルド、パッケージング |
 
-## プロジェクト構成
-
-```text
-behavior_pack/    Minecraft Behavior Pack
-resource_pack/    Minecraft Resource Pack
-src/
-  core/           コアシステム
-  features/       各機能のモジュール
-  shared/         共通ユーティリティ・型定義
-tools/
-  build/          ビルド・パッケージング
-  validation/     検証ツール
-docs/             プロジェクト仕様書
-tests/            テスト
-```
-
-## 開発方針
-
-- モジュール化された保守しやすい設計
-- 可能な限り安定版APIを使用
-- 不必要な実験的依存関係を避ける
-- Minecraft Bedrock Editionとの互換性を重視
-- 明確なドキュメント
-- 独立した実装とオリジナルの素材
-
-## コントリビューション
-
-外部からの開発参加に関するガイドラインは、受付開始前に公開します。
+共通基盤は `src/core/`、機能は `src/features/`、自動テストは `tests/` にあります。パックは `behavior_pack/` と `resource_pack/`、開発ツールは `tools/` にあります。
 
 ## ライセンス
 
-ライセンスは別途発表予定です。
+Apache-2.0。[LICENSE](LICENSE) を参照してください。
