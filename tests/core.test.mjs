@@ -18,6 +18,7 @@ const bundle = await build({
       export * from "./src/features/measuring-tape/measurement.ts";
       export * from "./src/core/location.ts";
       export * from "./src/core/recipes.ts";
+      export * from "./src/features/sorting-stick/order.ts";
       export * from "./src/features/big-bucket/storage.ts";
       export * from "./src/features/debug-stick/states.ts";
       export * from "./src/features/elevator/search.ts";
@@ -497,4 +498,11 @@ test("big bucket validates capacity and never mixes fluids", () => {
     core.readBucket({ fluid: "minecraft:water", amount: 17 }),
     undefined,
   );
+});
+
+test("sorting swaps preserve all slots and move empty slots last", () => {
+  const types = ["z", undefined, "a", "a", "b"];
+  for (const [a, b] of core.sortSwaps(types))
+    [types[a], types[b]] = [types[b], types[a]];
+  assert.deepEqual(types, ["a", "a", "b", "z", undefined]);
 });

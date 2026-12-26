@@ -1,4 +1,6 @@
 import { system, world } from "@minecraft/server";
+import { sortingStick } from "../features/sorting-stick/index.js";
+import { incinerator } from "../features/incinerator/index.js";
 import { doubleDoor } from "../features/double-door/index.js";
 import { debugStick } from "../features/debug-stick/index.js";
 import { airBladder } from "../features/air-bladder/index.js";
@@ -103,6 +105,9 @@ features.register(
   bigBucket({ events, cooldowns, playerData, localization, errors }),
 );
 features.register(superSponge({ events, cooldowns, localization, errors }));
+
+features.register(sortingStick({ events, cooldowns, localization, errors }));
+features.register(incinerator({ events, cooldowns, localization, ui, errors }));
 
 let initialized = false;
 
