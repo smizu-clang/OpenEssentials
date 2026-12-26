@@ -1,4 +1,6 @@
 import { system, world } from "@minecraft/server";
+import { teleporter } from "../features/teleporter/index.js";
+import { playerTeleporter } from "../features/player-teleporter/index.js";
 import { storageSatchel } from "../features/storage-satchel/index.js";
 import { sortingStick } from "../features/sorting-stick/index.js";
 import { incinerator } from "../features/incinerator/index.js";
@@ -112,6 +114,13 @@ features.register(incinerator({ events, cooldowns, localization, ui, errors }));
 
 features.register(
   storageSatchel({ events, cooldowns, playerData, localization, ui, errors }),
+);
+
+features.register(
+  teleporter({ events, cooldowns, playerData, localization, ui, errors }),
+);
+features.register(
+  playerTeleporter({ events, cooldowns, localization, ui, errors }),
 );
 
 let initialized = false;
