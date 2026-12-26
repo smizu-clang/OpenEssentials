@@ -1,13 +1,57 @@
-import { world } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
+import { treeBreaker } from "../features/tree-breaker/index.js";
+import { CooldownManager } from "./cooldown.js";
+import { PlayerDataManager, WorldDataManager } from "./data.js";
+import { ErrorHandler } from "./errors.js";
+import { EventManager } from "./events.js";
+import { LocalizationManager } from "./localization.js";
+import { FeatureRegistry } from "./registry.js";
+import { featureEnabledSetting, SettingsManager } from "./settings.js";
+import { UIManager } from "./ui.js";
 
 export const OPEN_ESSENTIALS_VERSION = "0.1.0";
 
-export function initialize(): void {
-  console.log(`OpenEssentials v${OPEN_ESSENTIALS_VERSION} initialized.`);
+const errors = new ErrorHandler();
+const events = new EventManager(errors);
+const worldData = new WorldDataManager(world, errors);
+const playerData = new PlayerDataManager(errors);
+const settings = new SettingsManager(worldData, playerData, errors);
+const cooldowns = new CooldownManager(() => system.currentTick);
+const localization = new LocalizationManager(settings);
+const ui = new UIManager(errors);
+const features = new FeatureRegistry(errors);
 
-  world.afterEvents.worldLoad.subscribe(() => {
-    console.log("OpenEssentials world loaded.");
-  });
+export const services = {
+  errors,
+  events,
+  worldData,
+  playerData,
+  settings,
+  cooldowns,
+  localization,
+  ui,
+  features,
+};
+
+features.register(treeBreaker({ events, settings, errors }));
+
+let initialized = false;
+
+export function initialize(): void {
+  if (initialized) return;
+  initialized = true;
+  events.subscribe(
+    world.afterEvents.worldLoad,
+    () => {
+      features.initialize((id, fallback) =>
+        settings.get(featureEnabledSetting(id, fallback)),
+      );
+      // Cleanup is periodic and does not require a per-tick callback.
+      system.runInterval(() => cooldowns.prune(), 1200);
+      console.log(`OpenEssentials v${OPEN_ESSENTIALS_VERSION} initialized.`);
+    },
+    "core",
+  );
 }
 
 initialize();

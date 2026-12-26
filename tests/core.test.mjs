@@ -1,0 +1,256 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { build } from "esbuild";
+
+const bundle = await build({
+  stdin: {
+    contents: `
+      export * from "./src/core/errors.ts";
+      export * from "./src/core/events.ts";
+      export * from "./src/core/registry.ts";
+      export * from "./src/core/data.ts";
+      export * from "./src/core/settings.ts";
+      export * from "./src/core/cooldown.ts";
+      export * from "./src/core/localization.ts";
+      export * from "./src/core/ui.ts";
+      export * from "./src/features/tree-breaker/column.ts";
+    `,
+    resolveDir: process.cwd(),
+  },
+  plugins: [
+    {
+      name: "mock-minecraft-ui",
+      setup(build) {
+        build.onResolve({ filter: /^@minecraft\/server-ui$/ }, () => ({
+          path: "ui",
+          namespace: "mock",
+        }));
+        build.onLoad({ filter: /.*/, namespace: "mock" }, () => ({
+          contents:
+            'export class ActionFormData {} export class ModalFormData {} export class MessageFormData {} export const FormCancelationReason = { UserBusy: "UserBusy" };',
+        }));
+      },
+    },
+  ],
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  write: false,
+});
+const core = await import(
+  `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`
+);
+function fixture() {
+  const logs = [];
+  const errors = new core.ErrorHandler((message) => logs.push(message));
+  const values = new Map();
+  const store = {
+    getDynamicProperty: (key) => values.get(key),
+    setDynamicProperty: (key, value) => values.set(key, value),
+  };
+  return { logs, errors, values, store };
+}
+
+test("registry orders dependencies and isolates failed features", () => {
+  const { errors, logs } = fixture();
+  const registry = new core.FeatureRegistry(errors);
+  const order = [];
+  registry.register({
+    id: "child",
+    dependencies: ["base"],
+    initialize: () => order.push("child"),
+  });
+  registry.register({ id: "base", initialize: () => order.push("base") });
+  registry.register({
+    id: "bad",
+    initialize: () => {
+      throw new Error("failure");
+    },
+  });
+  registry.register({
+    id: "cycle_a",
+    dependencies: ["cycle_b"],
+    initialize() {},
+  });
+  registry.register({
+    id: "cycle_b",
+    dependencies: ["cycle_a"],
+    initialize() {},
+  });
+  registry.register({
+    id: "off",
+    initialize() {
+      throw new Error("disabled");
+    },
+  });
+  registry.initialize((id) => id !== "off");
+  assert.deepEqual(order, ["base", "child"]);
+  assert.equal(registry.state("bad"), "failed");
+  assert.equal(registry.state("cycle_a"), "failed");
+  assert.equal(registry.state("off"), "disabled");
+  assert.ok(logs.length >= 2);
+  registry.stop();
+  assert.equal(registry.state("base"), undefined);
+});
+
+test("settings isolate scopes, validate and preserve corrupt data", () => {
+  const { errors, store, values } = fixture();
+  const world = new core.WorldDataManager(store, errors);
+  const players = new core.PlayerDataManager(errors);
+  const settings = new core.SettingsManager(world, players, errors);
+  const player = fixture().store;
+  const setting = {
+    key: "enabled",
+    scope: "player",
+    defaultValue: false,
+    valid: (v) => typeof v === "boolean",
+  };
+  const changes = [];
+  const unsubscribe = settings.onChange((change) => changes.push(change.key));
+  assert.equal(settings.get(setting, player), false);
+  assert.equal(settings.set(setting, true, player), true);
+  assert.equal(settings.get(setting, player), true);
+  assert.equal(settings.get(setting, store), false);
+  assert.equal(settings.set(setting, "invalid", player), false);
+  unsubscribe();
+  values.set("openessentials:settings", "{broken");
+  assert.equal(settings.get({ ...setting, scope: "world" }), false);
+  assert.equal(settings.set({ ...setting, scope: "world" }, true), false);
+  assert.equal(values.get("openessentials:settings"), "{broken");
+  assert.deepEqual(changes, ["enabled"]);
+  assert.equal(world.write("large", { text: "あ".repeat(12000) }), false);
+});
+
+test("events deduplicate and isolate synchronous and asynchronous errors", async () => {
+  const { errors, logs } = fixture();
+  const events = new core.EventManager(errors);
+  const handlers = new Set();
+  const signal = {
+    subscribe(callback) {
+      handlers.add(callback);
+      return callback;
+    },
+    unsubscribe(callback) {
+      handlers.delete(callback);
+    },
+  };
+  const callback = async () => {
+    throw new Error("async failure");
+  };
+  const remove = events.subscribe(signal, callback, "test");
+  assert.equal(events.subscribe(signal, callback, "test"), remove);
+  for (const handler of handlers) handler({});
+  await Promise.resolve();
+  assert.equal(logs.length, 1);
+  events.clear();
+  assert.equal(handlers.size, 0);
+});
+
+test("cooldowns use ticks and prune expired entries", () => {
+  let tick = 10;
+  const cooldowns = new core.CooldownManager(() => tick);
+  cooldowns.start("p", "a", 5);
+  cooldowns.start("p", "b", 10);
+  tick = 16;
+  cooldowns.prune();
+  assert.equal(cooldowns.remaining("p", "a"), 0);
+  assert.equal(cooldowns.remaining("p", "b"), 4);
+  cooldowns.clear("p");
+  assert.equal(cooldowns.remaining("p", "b"), 0);
+  assert.throws(() => cooldowns.start("p", "a", -1));
+});
+
+test("localization uses player settings and falls back to keys", () => {
+  const { errors, store } = fixture();
+  const settings = new core.SettingsManager(
+    new core.WorldDataManager(store, errors),
+    new core.PlayerDataManager(errors),
+    errors,
+  );
+  const localization = new core.LocalizationManager(settings);
+  const player = fixture().store;
+  assert.equal(localization.setLanguage("ja", player), true);
+  assert.equal(
+    localization.translate("ui.cancelled", player),
+    "キャンセルしました",
+  );
+  assert.equal(localization.translate("missing", player), "missing");
+  localization.register("en", { "test.only": "Fallback" });
+  assert.equal(localization.translate("test.only", player), "Fallback");
+});
+
+test("UI prevents concurrent forms and releases locks after cancellation or failure", async () => {
+  const { errors, logs } = fixture();
+  const ui = new core.UIManager(errors);
+  const player = { id: "player" };
+  let finish;
+  const pending = ui.show(
+    player,
+    {
+      show: () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    },
+    "test",
+  );
+  assert.equal(
+    (await ui.show(player, { show: async () => ({ canceled: false }) }, "test"))
+      .status,
+    "busy",
+  );
+  finish({ canceled: true, cancelationReason: "UserBusy" });
+  assert.equal((await pending).status, "busy");
+  assert.equal(
+    (await ui.show(player, { show: async () => ({ canceled: true }) }, "test"))
+      .status,
+    "cancelled",
+  );
+  assert.equal(
+    (
+      await ui.show(
+        player,
+        {
+          show: async () => {
+            throw new Error("closed");
+          },
+        },
+        "test",
+      )
+    ).status,
+    "error",
+  );
+  assert.equal(logs.length, 1);
+  assert.equal(
+    (
+      await ui.show(
+        player,
+        { show: async () => ({ canceled: false, selection: 1 }) },
+        "test",
+      )
+    ).status,
+    "submitted",
+  );
+});
+
+test("tree breaker only follows contiguous matching logs above the broken block", () => {
+  const origin = { x: 3, y: 64, z: -2 };
+  const type = "minecraft:oak_log";
+  const read = (position) =>
+    position.y === 67 ? "minecraft:spruce_log" : type;
+  assert.deepEqual(
+    [...core.logColumn(origin, type, 16, read)],
+    [
+      { x: 3, y: 65, z: -2 },
+      { x: 3, y: 66, z: -2 },
+    ],
+  );
+  assert.equal([...core.logColumn(origin, type, 2, () => type)].length, 2);
+  assert.equal([...core.logColumn(origin, type, 33, () => type)].length, 0);
+  assert.equal(
+    [...core.logColumn(origin, "minecraft:oak_planks", 16, () => type)].length,
+    0,
+  );
+  assert.equal(core.isAxe("minecraft:iron_axe"), true);
+  assert.equal(core.isAxe("minecraft:iron_pickaxe"), false);
+});
