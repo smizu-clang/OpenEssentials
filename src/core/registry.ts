@@ -63,6 +63,13 @@ export class FeatureRegistry {
     for (const id of this.features.keys()) visit(id);
   }
 
+  list(): { id: string; enabledByDefault: boolean }[] {
+    return Array.from(this.features.values(), (feature) => ({
+      id: feature.id,
+      enabledByDefault: feature.enabledByDefault ?? true,
+    }));
+  }
+
   state(id: string): FeatureState | undefined {
     return this.states.get(id);
   }

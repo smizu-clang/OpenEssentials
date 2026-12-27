@@ -19,7 +19,7 @@ export function connectedBreaker(
     matches(type: string): boolean;
     tool(type: string): boolean;
     drop(type: string, silkTouch: boolean): string;
-    amount?(type: string, silkTouch: boolean): number;
+    amount?(type: string, silkTouch: boolean, fortune: number): number;
     canHarvest?(type: string, tool: string): boolean;
   },
   services: { events: EventManager; errors: ErrorHandler },
@@ -96,7 +96,11 @@ export function connectedBreaker(
                   return;
                 const drop = new ItemStack(
                   config.drop(type, silk),
-                  config.amount?.(type, silk) ?? 1,
+                  config.amount?.(
+                    type,
+                    silk,
+                    enchantments?.getEnchantment("fortune")?.level ?? 0,
+                  ) ?? 1,
                 );
                 let exhausted = false;
                 if (

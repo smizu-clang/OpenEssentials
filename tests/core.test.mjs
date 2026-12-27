@@ -19,6 +19,7 @@ const bundle = await build({
       export * from "./src/core/location.ts";
       export * from "./src/core/checkpoints.ts";
       export * from "./src/features/auto-updating-map/grid.ts";
+      export * from "./src/features/tree-replant/rules.ts";
       export * from "./src/core/recipes.ts";
       export * from "./src/core/feature-item.ts";
       export * from "./src/core/mining-tool.ts";
@@ -657,4 +658,32 @@ test("map grid handles positive and negative boundary crossings", () => {
   assert.deepEqual(core.mapGrid(192, -192), { x: 2, z: -1 });
   assert.equal(core.mapGrid(NaN, 0), undefined);
   assert.equal(core.mapGrid(0, Infinity), undefined);
+});
+
+test("tree replant maps supported logs to matching saplings", () => {
+  assert.equal(core.saplingFor("minecraft:oak_log"), "minecraft:oak_sapling");
+  assert.equal(
+    core.saplingFor("minecraft:mangrove_log"),
+    "minecraft:mangrove_propagule",
+  );
+  assert.equal(core.saplingFor("minecraft:stone"), undefined);
+});
+
+test("ore fortune increases eligible drops and respects silk touch", () => {
+  assert.equal(
+    core.oreAmount("minecraft:diamond_ore", false, 3, () => 0.99),
+    4,
+  );
+  assert.equal(
+    core.oreAmount("minecraft:diamond_ore", false, 3, () => 0),
+    1,
+  );
+  assert.equal(
+    core.oreAmount("minecraft:diamond_ore", true, 3, () => 0.99),
+    1,
+  );
+  assert.equal(
+    core.oreAmount("minecraft:redstone_ore", false, 3, () => 0.99),
+    7,
+  );
 });

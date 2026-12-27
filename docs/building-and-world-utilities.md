@@ -37,9 +37,7 @@ Item metadata is retained by the native container move operation.
 
 ## Lava Reflow
 
-When a survival player breaks a block into air beside at least two horizontal
-lava source blocks, the empty position is filled with lava. This can damage
-nearby builds and entities. Disable `lava_reflow` in world settings if desired.
+When a survival player collects a lava source with a bucket beside at least two horizontal lava sources, the source remains in place. Disable `lava_reflow` in world settings if desired.
 
 All interactions and block behavior require in-game verification.
 

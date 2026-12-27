@@ -108,6 +108,26 @@ def draw(kind):
             c.rect(2, 4, 13, 6, "light")
             c.rect(6, 7, 9, 9, "metal")
             c.rect(4, 10, 11, 11, "light")
+    elif kind == "magnet":
+        c.rect(4, 4, 11, 10, "red")
+        c.rect(6, 4, 9, 9, "dark")
+        c.rect(4, 9, 5, 12, "light")
+        c.rect(10, 9, 11, 12, "light")
+    elif kind == "chest_key":
+        c.gem(7, 2, "gold", "amber")
+        c.line(7, 6, 11, 12, "gold")
+        c.line(10, 10, 13, 10, "amber")
+        c.line(11, 12, 13, 12, "gold")
+    elif kind == "world_inspector":
+        c.rect(4, 4, 11, 11, "metal")
+        c.rect(5, 5, 10, 10, "dark")
+        c.line(6, 9, 9, 6, "red")
+        c.dot(7, 7, "shine")
+    elif kind == "guidebook":
+        c.rect(4, 3, 11, 13, "leather")
+        c.rect(5, 3, 12, 11, "teal")
+        c.line(6, 12, 11, 12, "light")
+        c.gem(9, 5, "gold", "amber")
     elif kind == "auto_updating_map":
         c.rect(3, 3, 12, 12, "tan")
         c.rect(4, 4, 11, 11, "amber")
@@ -166,6 +186,10 @@ def draw(kind):
 
 
 ITEMS = {
+    "magnet": ("iron_ingot", "Magnet", "マグネット"),
+    "chest_key": ("gold_ingot", "Chest Key", "チェストキー"),
+    "world_inspector": ("compass", "World Inspector", "ワールドインスペクター"),
+    "guidebook": ("book", "OpenEssentials Guide", "OpenEssentials ガイド"),
     "auto_updating_map": ("paper", "Auto Updating Map", "自動更新地図"),
     "capture_cube": ("slime_ball", "Capture Cube", "キャプチャキューブ"),
     "admin_remote": ("command_block", "Admin Remote", "管理用リモート"),

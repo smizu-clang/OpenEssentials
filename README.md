@@ -8,17 +8,17 @@ OpenEssentials is independently developed with modular TypeScript features and t
 
 The current implementation includes the following utilities. See [docs](docs/) for controls, limitations, and verification notes.
 
-| Category        | Implemented                                                                                                                                                                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mining          | Ore Breaker, Stone Breaker, Sand Breaker, Tree Breaker, Leaves Breaker, Ore Scanner, Tool Replacement, Mining Helmet, Paxels                                                                                         |
-| Items           | Portable Crafting Table, Portable Furnace, Portable Anvil, Disenchanter, Storage Satchel, XP Satchel, Sorting Stick, Incinerator, Air Bladder, Big Bucket, Super Sponge, Sleeping Bag, Oxidant, Rotten Flesh Smoking |
-| Travel          | Death Waypoint, Checkpoint, Universal Remote, Portable Ender Chest, Player Teleporter, Teleporter, Elevator, Measuring Tape, Circle Template                                                                         |
-| Building        | Chunk Borders, Block Inspector, Debug Stick, Repairable Anvil, Flashlight, Horizontal Slabs, Fake Blocks                                                                                                             |
-| World utilities | Double Door Opening, Auto Replant, World Anchor, Lava Reflow, Admin Remote, Clear Checkpoints, Capture Cube, Breakable Spawners, Bribe, Auto Updating Map                                                            |
+| Category        | Implemented                                                                                                                                                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mining          | Ore Breaker, Stone Breaker, Sand Breaker, Tree Breaker, Leaves Breaker, Ore Scanner, Tool Replacement, Mining Helmet, Paxels                                                                                                                                                                                     |
+| Items           | Portable Crafting Table, Portable Furnace, Portable Anvil, Disenchanter, Storage Satchel, XP Satchel, Sorting Stick, Incinerator, Air Bladder, Big Bucket, Super Sponge, Sleeping Bag, Oxidant, Rotten Flesh Smoking                                                                                             |
+| Travel          | Death Waypoint, Checkpoint, Universal Remote, Portable Ender Chest, Player Teleporter, Teleporter, Elevator, Measuring Tape, Circle Template                                                                                                                                                                     |
+| Building        | Chunk Borders, Block Inspector, Debug Stick, Repairable Anvil, Flashlight, Horizontal Slabs, Fake Blocks                                                                                                                                                                                                         |
+| World utilities | Double Door Opening, Auto Replant, Crop Breaker, Tree Replant, Magnet, Lockable Chest, Mob Health Bars, Damage Indicators, Low Durability Warning, Food Info, World Inspector, Guidebook, World Anchor, Lava Reflow, Admin Remote, Clear Checkpoints, Capture Cube, Breakable Spawners, Bribe, Auto Updating Map |
 
-These are initial implementations. Nineteen custom items have original craftable icons. Standard Minecraft items remain usable as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker does not yet reproduce Fortune or experience drops. See the feature documents for details.
+These are initial implementations. Twenty-three custom items have original craftable icons. Standard Minecraft items remain usable as controls. Portable crafting and smelting support a limited recipe set. Ore Breaker approximates Fortune and does not yet generate experience drops. See the feature documents for details.
 
-Bribe and Auto Updating Map have API limitations. See [their usage and limitations](docs/trades-and-maps.md).
+See [extended utilities](docs/extended-utilities.md) for controls and limitations. Bribe and Auto Updating Map have API limitations. See [their usage and limitations](docs/trades-and-maps.md).
 
 ![Original utility item icons](docs/utility-icons.png)
 
@@ -71,15 +71,15 @@ TypeScript と安定版 Script API を使い、独立したモジュールとし
 
 ## 実装状況
 
-| 分類     | 実装済み                                                                                                                                                                                                             |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 採掘     | Ore Breaker、Stone Breaker、Sand Breaker、Tree Breaker、Leaves Breaker、Ore Scanner、Tool Replacement、Mining Helmet、Paxels                                                                                         |
-| アイテム | Portable Crafting Table、Portable Furnace、Portable Anvil、Disenchanter、Storage Satchel、XP Satchel、Sorting Stick、Incinerator、Air Bladder、Big Bucket、Super Sponge、Sleeping Bag、Oxidant、Rotten Flesh Smoking |
-| 移動     | Death Waypoint、Checkpoint、Universal Remote、Portable Ender Chest、Player Teleporter、Teleporter、Elevator、Measuring Tape、Circle Template                                                                         |
-| 建築     | Chunk Borders、Block Inspector、Debug Stick、Repairable Anvil、Flashlight、Horizontal Slabs、Fake Blocks                                                                                                             |
-| ワールド | Double Door Opening、Auto Replant、World Anchor、Lava Reflow、Admin Remote、Clear Checkpoints、Capture Cube、Breakable Spawners、Bribe、Auto Updating Map                                                            |
+| 分類     | 実装済み                                                                                                                                                                                                                                                                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 採掘     | Ore Breaker、Stone Breaker、Sand Breaker、Tree Breaker、Leaves Breaker、Ore Scanner、Tool Replacement、Mining Helmet、Paxels                                                                                                                                                                                     |
+| アイテム | Portable Crafting Table、Portable Furnace、Portable Anvil、Disenchanter、Storage Satchel、XP Satchel、Sorting Stick、Incinerator、Air Bladder、Big Bucket、Super Sponge、Sleeping Bag、Oxidant、Rotten Flesh Smoking                                                                                             |
+| 移動     | Death Waypoint、Checkpoint、Universal Remote、Portable Ender Chest、Player Teleporter、Teleporter、Elevator、Measuring Tape、Circle Template                                                                                                                                                                     |
+| 建築     | Chunk Borders、Block Inspector、Debug Stick、Repairable Anvil、Flashlight、Horizontal Slabs、Fake Blocks                                                                                                                                                                                                         |
+| ワールド | Double Door Opening、Auto Replant、Crop Breaker、Tree Replant、Magnet、Lockable Chest、Mob Health Bars、Damage Indicators、Low Durability Warning、Food Info、World Inspector、Guidebook、World Anchor、Lava Reflow、Admin Remote、Clear Checkpoints、Capture Cube、Breakable Spawners、Bribe、Auto Updating Map |
 
-各機能の操作方法と制約は [docs](docs/) を参照してください。19種類の専用アイテムに独自アイコンとクラフトレシピがあります。標準アイテムでの操作も利用できます。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運・経験値には未対応です。
+各機能の操作方法と制約は [docs](docs/) を参照してください。23種類の専用アイテムに独自アイコンとクラフトレシピがあります。標準アイテムでの操作も利用できます。携帯作業台とかまどのレシピは限定されています。Ore Breaker の幸運は簡易計算で、経験値には未対応です。
 
 ### 取引と地図
 

@@ -2,6 +2,18 @@
   "resource_pack_name": "openessentials",
   "texture_name": "atlas.items",
   "texture_data": {
+    "openessentials_magnet": {
+      "textures": "textures/items/openessentials/magnet"
+    },
+    "openessentials_chest_key": {
+      "textures": "textures/items/openessentials/chest_key"
+    },
+    "openessentials_world_inspector": {
+      "textures": "textures/items/openessentials/world_inspector"
+    },
+    "openessentials_guidebook": {
+      "textures": "textures/items/openessentials/guidebook"
+    },
     "openessentials_auto_updating_map": {
       "textures": "textures/items/openessentials/auto_updating_map"
     },

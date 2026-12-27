@@ -36,6 +36,14 @@ import { measuringTape } from "../features/measuring-tape/index.js";
 import { blockInspector } from "../features/block-inspector/index.js";
 import { treeBreaker } from "../features/tree-breaker/index.js";
 import { CheckpointStore } from "./checkpoints.js";
+import { magnet } from "../features/magnet/index.js";
+import { lockableChest } from "../features/lockable-chest/index.js";
+import { worldInspector } from "../features/world-inspector/index.js";
+import { guidebook } from "../features/guidebook/index.js";
+import { cropBreaker } from "../features/crop-breaker/index.js";
+import { treeReplant } from "../features/tree-replant/index.js";
+import { lowDurability, foodInfo } from "../features/player-info/index.js";
+import { mobHealthBars, damageIndicators } from "../features/mob-info/index.js";
 import { bribe } from "../features/bribe/index.js";
 import { autoUpdatingMap } from "../features/auto-updating-map/index.js";
 import { breakableSpawners } from "../features/breakable-spawners/index.js";
@@ -56,7 +64,7 @@ import { FeatureRegistry } from "./registry.js";
 import { featureEnabledSetting, SettingsManager } from "./settings.js";
 import { UIManager } from "./ui.js";
 
-export const OPEN_ESSENTIALS_VERSION = "0.2.0";
+export const OPEN_ESSENTIALS_VERSION = "0.3.0";
 
 const errors = new ErrorHandler();
 const events = new EventManager(errors);
@@ -205,6 +213,20 @@ features.register(
   disenchanter({ events, cooldowns, localization, ui, errors }),
 );
 
+features.register(magnet(errors));
+features.register(lockableChest({ events, worldData, localization, errors }));
+features.register(
+  worldInspector({ events, cooldowns, localization, ui, errors }),
+);
+features.register(
+  guidebook({ events, cooldowns, localization, ui, features, errors }),
+);
+features.register(cropBreaker({ events, errors, features }));
+features.register(treeReplant({ events, errors }));
+features.register(lowDurability({ errors, localization }));
+features.register(foodInfo({ events, localization }));
+features.register(mobHealthBars(errors));
+features.register(damageIndicators({ events }));
 features.register(autoReplant({ events, errors }));
 
 features.register(lightAid("mining_helmet", errors));

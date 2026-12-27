@@ -10,6 +10,7 @@ import {
 } from "../../core/localization.js";
 import type { Feature } from "../../core/registry.js";
 import type { UIManager } from "../../core/ui.js";
+import { mendFromXp } from "./mending.js";
 import { readBalance, transferAmount } from "./balance.js";
 
 export function xpSatchel(services: {
@@ -120,11 +121,13 @@ export function xpSatchel(services: {
                   player.sendMessage(t("failed"));
                   return;
                 }
+                const repaired = mendFromXp(player, amount, services.errors);
                 try {
-                  player.addExperience(amount);
+                  if (amount > repaired)
+                    player.addExperience(amount - repaired);
                 } catch (error) {
                   services.playerData.write(player, "xp_satchel", {
-                    balance: stored,
+                    balance: stored - repaired,
                   });
                   throw error;
                 }

@@ -1,3 +1,7 @@
+item.openessentials:magnet.name=マグネット
+item.openessentials:chest_key.name=チェストキー
+item.openessentials:world_inspector.name=ワールドインスペクター
+item.openessentials:guidebook.name=OpenEssentials ガイド
 item.openessentials:auto_updating_map.name=自動更新地図
 item.openessentials:capture_cube.name=キャプチャキューブ
 item.openessentials:admin_remote.name=管理用リモート

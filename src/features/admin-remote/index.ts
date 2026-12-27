@@ -6,7 +6,10 @@ import type { ErrorHandler } from "../../core/errors.js";
 import type { EventManager } from "../../core/events.js";
 import type { LocalizationManager } from "../../core/localization.js";
 import type { Feature, FeatureRegistry } from "../../core/registry.js";
-import type { SettingsManager } from "../../core/settings.js";
+import {
+  featureEnabledSetting,
+  type SettingsManager,
+} from "../../core/settings.js";
 import type { UIManager } from "../../core/ui.js";
 import { bribeAllowed } from "../bribe/index.js";
 
@@ -30,10 +33,15 @@ export function adminRemote(services: {
     initialize() {
       services.localization.register("en", {
         "admin.title": "Admin Remote",
+        "admin.features": "Feature settings",
+        "admin.restart": "Change this setting? Restart the world to apply it.",
+        "admin.enabled": "enabled",
+        "admin.disabled": "disabled",
+        "admin.saved": "Setting saved. Restart the world to apply it.",
         "admin.clear": "Clear all checkpoints",
         "admin.confirm":
           "Clear every player's checkpoint? This cannot be undone.",
-        "admin.yes": "Clear",
+        "admin.yes": "Confirm",
         "admin.no": "Cancel",
         "admin.done": "All checkpoints cleared.",
         "admin.failed": "Could not update settings.",
@@ -43,10 +51,16 @@ export function adminRemote(services: {
       });
       services.localization.register("ja", {
         "admin.title": "管理用リモート",
+        "admin.features": "機能設定",
+        "admin.restart":
+          "設定を変更しますか？反映にはワールドの再起動が必要です。",
+        "admin.enabled": "有効",
+        "admin.disabled": "無効",
+        "admin.saved": "設定を保存しました。ワールドを再起動してください。",
         "admin.clear": "全員のチェックポイントを削除",
         "admin.confirm":
           "全員のチェックポイントを削除しますか？元に戻せません。",
-        "admin.yes": "削除",
+        "admin.yes": "確認",
         "admin.no": "キャンセル",
         "admin.done": "全員のチェックポイントを削除しました。",
         "admin.failed": "設定を更新できませんでした。",
@@ -83,8 +97,11 @@ export function adminRemote(services: {
               if (!permitted()) return;
               const t = (key: string) =>
                 services.localization.translate("admin." + key, player);
-              const actions: ("clear" | "bribe")[] = [];
-              const menu = services.ui.action().title(t("title"));
+              const actions: ("clear" | "bribe" | "features")[] = ["features"];
+              const menu = services.ui
+                .action()
+                .title(t("title"))
+                .button(t("features"));
               if (services.features.state("clear_checkpoints") === "active") {
                 actions.push("clear");
                 menu.button(t("clear"));
@@ -112,6 +129,70 @@ export function adminRemote(services: {
               )
                 return;
               const action = actions[choice.response.selection];
+              if (action === "features") {
+                const entries = services.features
+                  .list()
+                  .filter((entry) => entry.id !== "admin_remote");
+                const list = services.ui.action().title(t("features"));
+                for (const entry of entries) {
+                  const setting = featureEnabledSetting(
+                    entry.id,
+                    entry.enabledByDefault,
+                  );
+                  list.button(
+                    entry.id +
+                      " · " +
+                      t(
+                        services.settings.get(setting) ? "enabled" : "disabled",
+                      ),
+                  );
+                }
+                const selected = await services.ui.show(
+                  player,
+                  list,
+                  "admin_remote",
+                );
+                if (
+                  !permitted() ||
+                  selected.status !== "submitted" ||
+                  selected.response.selection === undefined
+                )
+                  return;
+                const entry = entries[selected.response.selection];
+                if (!entry) return;
+                const setting = featureEnabledSetting(
+                  entry.id,
+                  entry.enabledByDefault,
+                );
+                const confirm = services.ui
+                  .message()
+                  .title(entry.id)
+                  .body(t("restart"))
+                  .button1(t("yes"))
+                  .button2(t("no"));
+                const answer = await services.ui.show(
+                  player,
+                  confirm,
+                  "admin_remote",
+                );
+                if (
+                  !permitted() ||
+                  answer.status !== "submitted" ||
+                  answer.response.selection !== 0
+                )
+                  return;
+                player.sendMessage(
+                  t(
+                    services.settings.set(
+                      setting,
+                      !services.settings.get(setting),
+                    )
+                      ? "saved"
+                      : "failed",
+                  ),
+                );
+                return;
+              }
               if (
                 action === "bribe" &&
                 services.features.state("bribe") === "active"

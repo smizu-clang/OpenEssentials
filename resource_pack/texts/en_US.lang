@@ -1,3 +1,7 @@
+item.openessentials:magnet.name=Magnet
+item.openessentials:chest_key.name=Chest Key
+item.openessentials:world_inspector.name=World Inspector
+item.openessentials:guidebook.name=OpenEssentials Guide
 item.openessentials:auto_updating_map.name=Auto Updating Map
 item.openessentials:capture_cube.name=Capture Cube
 item.openessentials:admin_remote.name=Admin Remote

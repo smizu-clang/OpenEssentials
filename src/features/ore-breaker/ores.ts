@@ -66,6 +66,28 @@ export function oreDrop(type: string, silk: boolean): string {
   return silk ? type : (rules.get(type)?.drop ?? type);
 }
 
-export function oreAmount(type: string, silk: boolean): number {
-  return silk ? 1 : (rules.get(type)?.amount ?? 1);
+export function oreAmount(
+  type: string,
+  silk: boolean,
+  fortune = 0,
+  random = Math.random,
+): number {
+  if (silk) return 1;
+  const base = rules.get(type)?.amount ?? 1;
+  const level = Math.max(0, Math.min(3, Math.floor(fortune)));
+  if (!level) return base;
+  if (
+    type.includes("iron_ore") ||
+    type.includes("copper_ore") ||
+    type.includes("gold_ore") ||
+    type.includes("diamond_ore") ||
+    type.includes("emerald_ore") ||
+    type.includes("coal_ore") ||
+    type === "minecraft:quartz_ore"
+  ) {
+    return base * (1 + Math.max(0, Math.floor(random() * (level + 2)) - 1));
+  }
+  if (type.includes("redstone_ore") || type.includes("lapis_ore"))
+    return base + Math.floor(random() * (level + 1));
+  return base;
 }
